@@ -201,6 +201,28 @@ label.check.done span { text-decoration: line-through; color: var(--muted-color)
 #panel-dressing svg text { fill: var(--text-color); font-size: 15px; }
 #panel-dressing svg .num { fill: var(--page-bg); font-weight: bold; font-size: 14px; text-anchor: middle; }
 
+/* ---------- Map ---------- */
+#map { position: relative; height: 380px; overflow: hidden; border-radius: 10px; background: #111;
+  touch-action: none; user-select: none; -webkit-user-select: none; margin: 8px 0; }
+#mapTiles, #mapOver { position: absolute; inset: 0; transform-origin: 50% 50%; }
+#mapTiles img.tile { position: absolute; width: 256px; height: 256px; max-width: none; pointer-events: none; }
+body.night #mapTiles img.tile { filter: grayscale(1) brightness(0.45) sepia(1) hue-rotate(-50deg) saturate(5); }
+.mapCross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: none; }
+.mapCross::before, .mapCross::after { content: ''; position: absolute; background: #fff; box-shadow: 0 0 2px #000; }
+.mapCross::before { left: 10px; top: 0; width: 2px; height: 22px; }
+.mapCross::after { top: 10px; left: 0; height: 2px; width: 22px; }
+.meDot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #2b8cff; border: 3px solid #fff; box-shadow: 0 0 4px #000; }
+.meRing { position: absolute; border-radius: 50%; background: rgba(43,140,255,0.18); border: 1px solid rgba(43,140,255,0.6); }
+.pin { position: absolute; }
+.pinDot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent); border: 2px solid #000; }
+.pinLabel { position: absolute; left: 10px; top: -10px; white-space: nowrap; font-size: 12px; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.mapBtns { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+.mapBtns button { width: 40px; height: 40px; font-size: 22px; border-radius: 8px; border: 0; background: rgba(0,0,0,0.65); color: #fff; }
+.mapAttr { position: absolute; left: 6px; bottom: 4px; font-size: 10px; color: #fff; text-shadow: 0 0 3px #000; z-index: 2; pointer-events: none; }
+input[type=text], select, textarea { font: inherit; font-size: 0.85em; background: var(--page-bg); color: var(--text-color);
+  border: 1px solid var(--muted-color); border-radius: 6px; padding: 6px 8px; }
+textarea { width: 100%; min-height: 90px; }
+
 /* ---------- Sounds tab ---------- */
 .sound audio { width: 100%; margin: 6px 0; }
 /* The built-in player is white; in night mode tint it dark red to keep night vision. */
@@ -245,11 +267,21 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
     <div class="card" id="wx">
       <p class="small" id="wx-status">Live forecast from the National Weather Service for where your phone is.</p>
       <div id="wx-body"></div>
+      <div id="wx-pressure"></div>
       <div class="row">
         <button class="tool" id="wxGo" type="button">Use my location</button>
         <button class="tool" id="wxForget" type="button" hidden>Forget location</button>
       </div>
       <p class="small">Your location stays on this phone. It is never saved on the website.</p>
+    </div>
+    <h2>Sun, moon and solunar</h2>
+    <div class="card" id="sol">
+      <div class="row" id="solDays">
+        <button class="tool" type="button" data-day="0" aria-pressed="false">Today</button>
+        <button class="tool" type="button" data-day="1" aria-pressed="true">Tomorrow</button>
+      </div>
+      <div id="sol-body"></div>
+      <p class="small">Worked out on your phone for where you are. Solunar windows are traditional hunter timing; research support for them is weak. Log what you see with a "note:" to test them on your land.</p>
     </div>
     <div id="today-plan"></div>
   </section>
@@ -270,7 +302,47 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   <section class="panel" id="panel-plan" role="tabpanel"></section>
   <section class="panel" id="panel-animals" role="tabpanel"></section>
   <section class="panel" id="panel-skill" role="tabpanel"></section>
-  <section class="panel" id="panel-land" role="tabpanel"></section>
+  <section class="panel" id="panel-land" role="tabpanel">
+    <h2>Map</h2>
+    <div id="map">
+      <div id="mapTiles"></div>
+      <div id="mapOver"></div>
+      <div class="mapCross"></div>
+      <div class="mapBtns"><button type="button" id="mapIn" aria-label="Zoom in">+</button><button type="button" id="mapOut" aria-label="Zoom out">&minus;</button></div>
+      <div class="mapAttr">Imagery: USGS The National Map</div>
+    </div>
+    <div class="row">
+      <button class="tool" type="button" id="mapGps">Show me (GPS on)</button>
+      <button class="tool" type="button" id="mapGpsOff" hidden>GPS off</button>
+      <button class="tool" type="button" id="mapLayer">Switch to topo</button>
+      <span class="small" id="mapZoom"></span>
+    </div>
+    <p class="small" id="mapStatus">Drag to move. Pinch or use + and &minus; to zoom. The + in the middle marks the map center.</p>
+    <h3>Pins</h3>
+    <div class="card">
+      <div class="row">
+        <input type="text" id="pinName" maxlength="60" placeholder="Pin name, e.g. Holly sit">
+        <select id="pinType">
+          <option>Sit</option><option>Sign</option><option>Trail</option><option>Feed tree</option>
+          <option>Den or nest</option><option>Brush pile</option><option>Hazard</option><option>Other</option>
+        </select>
+      </div>
+      <div class="row">
+        <button class="tool" type="button" id="pinHere">Pin where I stand</button>
+        <button class="tool" type="button" id="pinCenter">Pin the map center (+)</button>
+      </div>
+      <div id="pinList"></div>
+      <p class="small">Pins are saved only on this phone, never on the website, so the public page never shows your land. Clearing the browser's data erases them: make a backup now and then.</p>
+      <details>
+        <summary>Back up or restore pins</summary>
+        <div class="row"><button class="tool" type="button" id="pinExport">Copy backup</button>
+        <button class="tool" type="button" id="pinImport">Restore from the box</button></div>
+        <textarea id="pinIO" placeholder="Backup text appears here. To restore, paste a backup here and tap Restore."></textarea>
+        <p class="small" id="pinMsg"></p>
+      </details>
+    </div>
+    <div id="land-plan"></div>
+  </section>
 
   <!-- 7. FIELD DRESSING (fixed content) -->
   <section class="panel" id="panel-dressing" role="tabpanel">
@@ -599,7 +671,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 </main>
 
 <footer id="footer"></footer>
-<p class="small" style="max-width:760px;margin:6px auto 0;padding:0 16px">Page version: 8 tabs, Dec 9, 2026 (sounds update)</p>
+<p class="small" style="max-width:760px;margin:6px auto 0;padding:0 16px">Page version: 8 tabs, Dec 9, 2026 (solunar, pressure, map)</p>
 <noscript><p style="padding:16px">This page needs JavaScript to show the plan.</p></noscript>
 
 <script>
@@ -868,6 +940,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
     for (var i = 0; i < panels.length; i++) panels[i].classList.toggle('active', panels[i].id === 'panel-' + name);
     for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-tab') === name ? 'true' : 'false');
     store('huntTab', name);
+    if (name === 'land' && typeof MapView !== 'undefined' && MapView) MapView.show();
+    if (name === 'today' && typeof Sol !== 'undefined' && Sol) Sol.draw();
   }
   function setBanner(msgs) {
     var b = document.getElementById('banner'); clear(b);
@@ -916,8 +990,9 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
     renderToday(h);
     renderLoad(h);
     var map = { plan: renderPlan, animals: renderAnimals, skill: renderSkill, land: renderLand };
+    var targets = { land: 'land-plan' };
     for (var name in map) if (Object.prototype.hasOwnProperty.call(map, name)) {
-      var box = document.getElementById('panel-' + name); clear(box);
+      var box = document.getElementById(targets[name] || ('panel-' + name)); clear(box);
       map[name](h, box);
     }
     var f = document.getElementById('footer'); clear(f);
@@ -1007,6 +1082,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
     getJSON('https://api.weather.gov/points/' + loc.lat + ',' + loc.lon).then(function (pt) {
       var pr = pt && pt.properties;
       if (!pr || !pr.forecastHourly) throw new Error('no forecast for this spot');
+      fetchPressure(pr);
       return Promise.all([getJSON(pr.forecastHourly), pr.forecast ? getJSON(pr.forecast).catch(function () { return null; }) : null]);
     }).then(function (res) {
       drawWx(res[0], res[1]);
@@ -1026,6 +1102,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
       var loc = { lat: pos.coords.latitude.toFixed(3), lon: pos.coords.longitude.toFixed(3) };
       store(WX_KEY, JSON.stringify(loc));
       wxFetch(loc);
+      Sol.draw();
+      MapView.centerOn(parseFloat(loc.lat), parseFloat(loc.lon));
     }, function (err) {
       wxStatus.textContent = (err && err.code === 1 ? 'Location is blocked for this page. ' : 'Could not find your location. ') +
         'The Hunt plan tab has the forecast the plan was built on.';
@@ -1033,7 +1111,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   }
   wxGo.addEventListener('click', wxLocate);
   wxForget.addEventListener('click', function () {
-    forget(WX_KEY); clear(wxBody); wxForget.hidden = true; wxGo.textContent = 'Use my location';
+    forget(WX_KEY); clear(wxBody); clear(document.getElementById('wx-pressure')); Sol.draw(); wxForget.hidden = true; wxGo.textContent = 'Use my location';
     wxStatus.textContent = 'Location forgotten. Tap "Use my location" to see live weather again.';
   });
   (function () {
@@ -1136,6 +1214,430 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
     for (var k = 0; k < all.length; k++) all[k].volume = volNow();
   });
   volLabel(); soundsDraw();
+
+  /* ---------- sun and moon math (runs on the phone, no outside service) ----------
+     Based on the published SunCalc formulas (V. Agafonkin, BSD license), which use
+     standard astronomy formulas. Accurate to a few minutes, which is plenty here. */
+  var Astro = (function () {
+    var PI = Math.PI, rad = PI / 180, dayMs = 864e5, J1970 = 2440588, J2000 = 2451545, e = rad * 23.4397;
+    function toDays(ms) { return ms / dayMs - 0.5 + J1970 - J2000; }
+    function rightAsc(l, b) { return Math.atan2(Math.sin(l) * Math.cos(e) - Math.tan(b) * Math.sin(e), Math.cos(l)); }
+    function decl(l, b) { return Math.asin(Math.sin(b) * Math.cos(e) + Math.cos(b) * Math.sin(e) * Math.sin(l)); }
+    function sidereal(d, lw) { return rad * (280.16 + 360.9856235 * d) - lw; }
+    function altitude(H, phi, dec) { return Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H)); }
+    function refraction(h) { if (h < 0) h = 0; return 0.0002967 / Math.tan(h + 0.00312536 / (h + 0.08901179)); }
+    function sunCoords(d) {
+      var M = rad * (357.5291 + 0.98560028 * d);
+      var C = rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M));
+      var L = M + C + rad * 102.9372 + PI;
+      return { dec: decl(L, 0), ra: rightAsc(L, 0) };
+    }
+    function moonCoords(d) {
+      var L = rad * (218.316 + 13.176396 * d), M = rad * (134.963 + 13.064993 * d), F = rad * (93.272 + 13.229350 * d);
+      var l = L + rad * 6.289 * Math.sin(M), b = rad * 5.128 * Math.sin(F);
+      return { ra: rightAsc(l, b), dec: decl(l, b), dist: 385001 - 20905 * Math.cos(M) };
+    }
+    function norm(a) { a = a % (2 * PI); if (a > PI) a -= 2 * PI; if (a <= -PI) a += 2 * PI; return a; }
+    function sample(ms, lat, lon) {
+      var d = toDays(ms), lw = rad * -lon, phi = rad * lat;
+      var s = sunCoords(d), m = moonCoords(d), st = sidereal(d, lw);
+      var mh = altitude(st - m.ra, phi, m.dec);
+      return {
+        sun: altitude(st - s.ra, phi, s.dec) / rad + 0.833,          // above 0 = sun is up
+        moon: (mh + refraction(mh)) / rad - 0.133,                     // above 0 = moon is up
+        moonH: norm(st - m.ra)                                         // 0 = moon overhead (on the meridian)
+      };
+    }
+    function lerp(t0, t1, a, b, target) { return t0 + (t1 - t0) * (target - a) / (b - a); }
+    // Scan one local day minute by minute and catch every crossing.
+    function day(startMs, lat, lon) {
+      var ev = {}, prev = null;
+      for (var i = 0; i <= 1440; i++) {
+        var t = startMs + i * 60000, s = sample(t, lat, lon);
+        if (prev) {
+          if (prev.sun < 0 && s.sun >= 0) ev.sunrise = lerp(prev.t, t, prev.sun, s.sun, 0);
+          if (prev.sun >= 0 && s.sun < 0) ev.sunset = lerp(prev.t, t, prev.sun, s.sun, 0);
+          if (prev.moon < 0 && s.moon >= 0) ev.moonrise = lerp(prev.t, t, prev.moon, s.moon, 0);
+          if (prev.moon >= 0 && s.moon < 0) ev.moonset = lerp(prev.t, t, prev.moon, s.moon, 0);
+          if (prev.moonH < 0 && s.moonH >= 0 && s.moonH - prev.moonH < PI) ev.overhead = lerp(prev.t, t, prev.moonH, s.moonH, 0);
+          if (prev.moonH > 0 && s.moonH < 0 && prev.moonH - s.moonH > PI) ev.underfoot = lerp(prev.t, t, prev.moonH, s.moonH + 2 * PI, PI);
+        }
+        s.t = t; prev = s;
+      }
+      return ev;
+    }
+    function illumination(ms) {
+      var d = toDays(ms), s = sunCoords(d), m = moonCoords(d), sdist = 149598000;
+      var phi = Math.acos(Math.sin(s.dec) * Math.sin(m.dec) + Math.cos(s.dec) * Math.cos(m.dec) * Math.cos(s.ra - m.ra));
+      var inc = Math.atan2(sdist * Math.sin(phi), m.dist - sdist * Math.cos(phi));
+      var ang = Math.atan2(Math.cos(s.dec) * Math.sin(s.ra - m.ra),
+        Math.sin(s.dec) * Math.cos(m.dec) - Math.cos(s.dec) * Math.sin(m.dec) * Math.cos(s.ra - m.ra));
+      return { fraction: (1 + Math.cos(inc)) / 2, phase: 0.5 + 0.5 * inc * (ang < 0 ? -1 : 1) / PI };
+    }
+    function phaseName(p) {
+      // Each named phase (new, quarter, full) lasts about one day: 0.017 of the 29.5-day cycle each side.
+      var b = 0.017;
+      if (p < b || p > 1 - b) return 'New moon';
+      if (p < 0.25 - b) return 'Waxing crescent';
+      if (p < 0.25 + b) return 'First quarter';
+      if (p < 0.5 - b) return 'Waxing gibbous';
+      if (p < 0.5 + b) return 'Full moon';
+      if (p < 0.75 - b) return 'Waning gibbous';
+      if (p < 0.75 + b) return 'Last quarter';
+      return 'Waning crescent';
+    }
+    return { day: day, illumination: illumination, phaseName: phaseName };
+  })();
+
+  function savedLoc() {
+    var loc = null;
+    try { loc = JSON.parse(recall('huntWxLoc') || 'null'); } catch (e) { loc = null; }
+    return loc && loc.lat && loc.lon ? { lat: parseFloat(loc.lat), lon: parseFloat(loc.lon) } : null;
+  }
+  function clock(ms) {
+    if (typeof ms !== 'number' || isNaN(ms)) return '—';
+    try { return new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+    catch (e) { return new Date(ms).toTimeString().slice(0, 5); }
+  }
+
+  /* ---------- solunar card ---------- */
+  var Sol = (function () {
+    var body = document.getElementById('sol-body'), dayOffset = 1;
+    var btns = document.querySelectorAll('#solDays button');
+    function draw() {
+      clear(body);
+      var loc = savedLoc();
+      if (!loc) { body.appendChild(el('p', 'small', 'Tap "Use my location" under Weather now to see sun and moon times for where you are.')); return; }
+      var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + dayOffset);
+      var start = d.getTime(), ev = Astro.day(start, loc.lat, loc.lon);
+      var il = Astro.illumination(start + 12 * 36e5);
+      var label = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+      body.appendChild(el('p', null, label + ': ' + Astro.phaseName(il.phase) + ', ' + Math.round(il.fraction * 100) + '% lit.'));
+      var tbl = el('table'), rows = [
+        ['Legal light (sunrise − 30 min)', ev.sunrise ? ev.sunrise - 30 * 6e4 : NaN],
+        ['Sunrise', ev.sunrise], ['Sunset', ev.sunset],
+        ['Moonrise', ev.moonrise], ['Moonset', ev.moonset],
+        ['Moon overhead', ev.overhead], ['Moon underfoot', ev.underfoot]];
+      function key(v) { return typeof v === 'number' && !isNaN(v) ? v : 9e15; }   // missing times sort last
+      rows.sort(function (a, b) { return key(a[1]) - key(b[1]); });
+      for (var i = 0; i < rows.length; i++) {
+        var tr = el('tr'); tr.appendChild(el('td', null, rows[i][0])); tr.appendChild(el('td', null, rows[i][1] ? clock(rows[i][1]) : 'none this day'));
+        tbl.appendChild(tr);
+      }
+      body.appendChild(tbl);
+      // Solunar windows: major = moon overhead or underfoot (2 h); minor = moonrise or moonset (1 h).
+      var hs = ev.sunrise ? ev.sunrise - 30 * 6e4 : null, he = new Date(start).setHours(9, 0, 0, 0);
+      var wins = [];
+      if (ev.overhead) wins.push(['Major', 'moon overhead', ev.overhead - 36e5, ev.overhead + 36e5]);
+      if (ev.underfoot) wins.push(['Major', 'moon underfoot', ev.underfoot - 36e5, ev.underfoot + 36e5]);
+      if (ev.moonrise) wins.push(['Minor', 'moonrise', ev.moonrise - 18e5, ev.moonrise + 18e5]);
+      if (ev.moonset) wins.push(['Minor', 'moonset', ev.moonset - 18e5, ev.moonset + 18e5]);
+      wins.sort(function (a, b) { return a[2] - b[2]; });
+      body.appendChild(el('h3', null, 'Solunar windows'));
+      var ul = el('ul'), any = false;
+      for (var j = 0; j < wins.length; j++) {
+        var w = wins[j], li = el('li');
+        li.appendChild(el('b', null, w[0] + ': '));
+        li.appendChild(document.createTextNode(clock(w[2]) + ' to ' + clock(w[3]) + ' (' + w[1] + ')'));
+        if (hs && w[3] > hs && w[2] < he) { li.appendChild(el('b', null, ' ★ in your hunt window')); any = true; }
+        ul.appendChild(li);
+      }
+      body.appendChild(ul);
+      body.appendChild(el('p', 'small', any ? '★ = overlaps legal light to 9:00 am.' : 'No window overlaps legal light to 9:00 am this day.'));
+    }
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () {
+      dayOffset = parseInt(this.getAttribute('data-day'), 10);
+      for (var k = 0; k < btns.length; k++) btns[k].setAttribute('aria-pressed', btns[k] === this ? 'true' : 'false');
+      draw();
+    });
+    return { draw: draw };
+  })();
+
+  /* ---------- pressure trend (nearest weather station) ---------- */
+  function drawPressure(obs) {
+    var box = document.getElementById('wx-pressure'); clear(box);
+    var pts = [];
+    var feats = obs && isArr(obs.features) ? obs.features : [];
+    for (var i = 0; i < feats.length; i++) {
+      var p = feats[i].properties || {}, v = p.barometricPressure && p.barometricPressure.value;
+      if (typeof v !== 'number' && p.seaLevelPressure) v = p.seaLevelPressure.value;
+      var t = Date.parse(p.timestamp);
+      if (typeof v === 'number' && !isNaN(t)) pts.push({ t: t, pa: v });
+    }
+    if (!pts.length) { box.appendChild(el('p', 'small', 'Pressure: the nearest station sent no reading.')); return; }
+    pts.sort(function (a, b) { return b.t - a.t; });
+    var now = pts[0], old = null;
+    for (var j = 1; j < pts.length; j++) if (now.t - pts[j].t >= 2.5 * 36e5) { old = pts[j]; break; }
+    var inHg = (now.pa * 0.000295300).toFixed(2);
+    var line = el('p'); line.appendChild(el('b', null, 'Pressure: '));
+    if (!old) {
+      line.appendChild(document.createTextNode(inHg + ' inHg (not enough readings for a trend yet).'));
+    } else {
+      var dh = (now.pa - old.pa) / 100, hrs = (now.t - old.t) / 36e5, per3 = dh * 3 / hrs;
+      var word = Math.abs(per3) < 1 ? 'steady' : (per3 > 0 ? 'rising' : 'falling');
+      if (Math.abs(per3) >= 3) word = 'rapidly ' + word;
+      line.appendChild(document.createTextNode(inHg + ' inHg, ' + word + ' (' + (dh > 0 ? '+' : '') + dh.toFixed(1) + ' hPa in ' + hrs.toFixed(1) + ' h).'));
+    }
+    box.appendChild(line);
+    box.appendChild(el('p', 'small', 'Hunter lore, not proven: game often moves more while pressure falls before a front, and again as it rises after.'));
+  }
+  function fetchPressure(pointProps) {
+    var box = document.getElementById('wx-pressure'); clear(box);
+    if (!pointProps || !pointProps.observationStations) return;
+    getJSON(pointProps.observationStations).then(function (st) {
+      var f = st && isArr(st.features) && st.features[0];
+      var id = f && f.properties && f.properties.stationIdentifier;
+      if (!id) throw new Error('no station nearby');
+      return getJSON('https://api.weather.gov/stations/' + encodeURIComponent(id) + '/observations?limit=12');
+    }).then(drawPressure).catch(function (e) {
+      clear(box); box.appendChild(el('p', 'small', 'Pressure trend unavailable (' + e.message + ').'));
+    });
+  }
+
+  /* ---------- map: USGS aerial photos, GPS dot, pins kept only on this phone ---------- */
+  var MapView = (function () {
+    var LAYERS = {
+      aerial: 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
+      topo: 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}'
+    };
+    var T = 256, MINZ = 4, MAXZ = 16, PIN_KEY = 'huntPins', VIEW_KEY = 'huntMapView';
+    var box = document.getElementById('map'), layerEl = document.getElementById('mapTiles'), over = document.getElementById('mapOver');
+    var statusEl = document.getElementById('mapStatus');
+    var tiles = {}, view, me = null, follow = false, watchId = null, tileErrors = 0;
+
+    function loadView() {
+      var v = null; try { v = JSON.parse(recall(VIEW_KEY) || 'null'); } catch (e) { v = null; }
+      if (v && typeof v.lat === 'number') return v;
+      var l = savedLoc();
+      return l ? { lat: l.lat, lon: l.lon, z: 15, layer: 'aerial' } : { lat: 37.5, lon: -79, z: 5, layer: 'aerial' };
+    }
+    function saveView() { store(VIEW_KEY, JSON.stringify(view)); }
+    function project(lat, lon, z) {
+      var s = T * Math.pow(2, z), sl = Math.sin(lat * Math.PI / 180);
+      sl = Math.max(Math.min(sl, 0.9999), -0.9999);
+      return { x: (lon + 180) / 360 * s, y: (0.5 - Math.log((1 + sl) / (1 - sl)) / (4 * Math.PI)) * s };
+    }
+    function unproject(x, y, z) {
+      var s = T * Math.pow(2, z), n = Math.PI - 2 * Math.PI * y / s;
+      return { lat: 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), lon: x / s * 360 - 180 };
+    }
+    function metersPerPx(lat, z) { return 156543.034 * Math.cos(lat * Math.PI / 180) / Math.pow(2, z); }
+    function origin() {
+      var c = project(view.lat, view.lon, view.z);
+      return { x: c.x - box.clientWidth / 2, y: c.y - box.clientHeight / 2 };
+    }
+    function draw() {
+      var w = box.clientWidth, h = box.clientHeight;
+      if (!w || !h) return;
+      var o = origin(), n = Math.pow(2, view.z), need = {};
+      for (var tx = Math.floor(o.x / T); tx <= Math.floor((o.x + w) / T); tx++) {
+        for (var ty = Math.floor(o.y / T); ty <= Math.floor((o.y + h) / T); ty++) {
+          if (ty < 0 || ty >= n) continue;
+          var wx = ((tx % n) + n) % n, key = view.layer + '/' + view.z + '/' + wx + '/' + ty + '/' + tx;
+          need[key] = true;
+          var img = tiles[key];
+          if (!img) {
+            img = document.createElement('img');
+            img.alt = ''; img.draggable = false; img.className = 'tile';
+            img.addEventListener('error', function () {
+              tileErrors++; if (tileErrors === 3) statusEl.textContent = 'Some map pictures did not load. Check signal, or try zooming out.';
+            });
+            img.src = LAYERS[view.layer].replace('{z}', view.z).replace('{y}', ty).replace('{x}', wx);
+            tiles[key] = img; layerEl.appendChild(img);
+          }
+          img.style.left = Math.round(tx * T - o.x) + 'px';
+          img.style.top = Math.round(ty * T - o.y) + 'px';
+        }
+      }
+      for (var k in tiles) if (Object.prototype.hasOwnProperty.call(tiles, k) && !need[k]) {
+        layerEl.removeChild(tiles[k]); delete tiles[k];
+      }
+      drawOver(o);
+      document.getElementById('mapZoom').textContent = 'Zoom ' + view.z;
+    }
+    function place(node, lat, lon, o) {
+      var p = project(lat, lon, view.z);
+      node.style.left = Math.round(p.x - o.x) + 'px'; node.style.top = Math.round(p.y - o.y) + 'px';
+    }
+    function drawOver(o) {
+      clear(over);
+      var pins = loadPins();
+      for (var i = 0; i < pins.length; i++) {
+        var pm = el('div', 'pin'); pm.title = pins[i].name;
+        pm.appendChild(el('span', 'pinDot'));
+        if (view.z >= 14) pm.appendChild(el('span', 'pinLabel', pins[i].name));
+        place(pm, pins[i].lat, pins[i].lon, o); over.appendChild(pm);
+      }
+      if (me) {
+        var r = Math.max(6, me.acc / metersPerPx(me.lat, view.z));
+        var ring = el('div', 'meRing'); ring.style.width = ring.style.height = (2 * r) + 'px';
+        ring.style.marginLeft = ring.style.marginTop = (-r) + 'px';
+        place(ring, me.lat, me.lon, o); over.appendChild(ring);
+        var dot = el('div', 'meDot'); place(dot, me.lat, me.lon, o); over.appendChild(dot);
+      }
+    }
+    function setCenter(lat, lon) { view.lat = lat; view.lon = lon; saveView(); draw(); }
+    function zoomTo(z) {
+      z = Math.max(MINZ, Math.min(MAXZ, z));
+      if (z === view.z) return;
+      view.z = z; saveView(); draw();
+    }
+
+    /* panning and pinching */
+    var ptrs = {}, last = null, pinch0 = null, pinchRatio = 1, moved = false;
+    function dist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
+    box.addEventListener('pointerdown', function (ev) {
+      if (ev.target.closest && ev.target.closest('.mapBtns')) return;
+      box.setPointerCapture(ev.pointerId);
+      ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      var ids = Object.keys(ptrs);
+      if (ids.length === 1) { last = { x: ev.clientX, y: ev.clientY }; moved = false; }
+      if (ids.length === 2) { pinch0 = dist(ptrs[ids[0]], ptrs[ids[1]]); pinchRatio = 1; }
+    });
+    box.addEventListener('pointermove', function (ev) {
+      if (!ptrs[ev.pointerId]) return;
+      ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      var ids = Object.keys(ptrs);
+      if (ids.length === 1 && last) {
+        var dx = ev.clientX - last.x, dy = ev.clientY - last.y;
+        if (Math.abs(dx) + Math.abs(dy) > 2) { moved = true; follow = false; setFollowBtn(); }
+        last = { x: ev.clientX, y: ev.clientY };
+        var c = project(view.lat, view.lon, view.z), ll = unproject(c.x - dx, c.y - dy, view.z);
+        view.lat = ll.lat; view.lon = ll.lon; draw();
+      } else if (ids.length === 2 && pinch0) {
+        pinchRatio = dist(ptrs[ids[0]], ptrs[ids[1]]) / pinch0;
+        layerEl.style.transform = over.style.transform = 'scale(' + pinchRatio + ')';
+      }
+    });
+    function endPtr(ev) {
+      if (!ptrs[ev.pointerId]) return;
+      delete ptrs[ev.pointerId];
+      var left = Object.keys(ptrs).length;
+      if (pinch0 && left < 2) {
+        layerEl.style.transform = over.style.transform = '';
+        var dz = Math.round(Math.log(pinchRatio) / Math.LN2);
+        pinch0 = null; last = null;
+        if (dz) zoomTo(view.z + dz); else draw();
+        return;
+      }
+      if (!left) { last = null; saveView(); }
+    }
+    box.addEventListener('pointerup', endPtr);
+    box.addEventListener('pointercancel', endPtr);
+
+    /* GPS */
+    var gpsBtn = document.getElementById('mapGps');
+    function setFollowBtn() {
+      gpsBtn.textContent = watchId === null ? 'Show me (GPS on)' : (follow ? 'GPS on, following' : 'Re-center on me');
+    }
+    function stopGps() {
+      if (watchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(watchId);
+      watchId = null; follow = false; setFollowBtn();
+      document.getElementById('mapGpsOff').hidden = true;
+    }
+    gpsBtn.addEventListener('click', function () {
+      if (!navigator.geolocation) { statusEl.textContent = 'This browser cannot use GPS.'; return; }
+      follow = true;
+      if (me) setCenter(me.lat, me.lon);
+      if (watchId === null) {
+        statusEl.textContent = 'Finding you...';
+        watchId = navigator.geolocation.watchPosition(function (pos) {
+          me = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy || 50 };
+          statusEl.textContent = 'GPS accurate to about ' + Math.round(me.acc * 1.094) + ' yards.';
+          if (follow) { view.lat = me.lat; view.lon = me.lon; if (view.z < 14) view.z = 16; saveView(); }
+          draw(); drawPins();
+        }, function (err) {
+          statusEl.textContent = err && err.code === 1 ? 'Location is blocked for this page.' : 'Could not get a GPS fix.';
+          stopGps();
+        }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+        document.getElementById('mapGpsOff').hidden = false;
+      }
+      setFollowBtn();
+    });
+    document.getElementById('mapGpsOff').addEventListener('click', function () { stopGps(); statusEl.textContent = 'GPS off (saves battery).'; });
+    document.addEventListener('visibilitychange', function () { if (document.hidden && watchId !== null) { stopGps(); statusEl.textContent = 'GPS turned off when you left the page. Tap Show me to turn it back on.'; } });
+
+    document.getElementById('mapIn').addEventListener('click', function () { zoomTo(view.z + 1); });
+    document.getElementById('mapOut').addEventListener('click', function () { zoomTo(view.z - 1); });
+    var layerBtn = document.getElementById('mapLayer');
+    function setLayerBtn() { layerBtn.textContent = view.layer === 'aerial' ? 'Switch to topo' : 'Switch to aerial'; }
+    layerBtn.addEventListener('click', function () { view.layer = view.layer === 'aerial' ? 'topo' : 'aerial'; saveView(); setLayerBtn(); draw(); });
+
+    /* pins (stored ONLY in this phone's browser storage, never on the website) */
+    function loadPins() { try { var p = JSON.parse(recall(PIN_KEY) || '[]'); return isArr(p) ? p : []; } catch (e) { return []; } }
+    function savePins(p) { store(PIN_KEY, JSON.stringify(p)); }
+    function yards(a, b) {
+      var R = 6371000, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+      var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return 2 * R * Math.asin(Math.sqrt(h)) * 1.0936;
+    }
+    function addPin(lat, lon) {
+      var name = document.getElementById('pinName').value.trim() || 'Pin';
+      var type = document.getElementById('pinType').value;
+      var p = loadPins();
+      p.push({ id: Date.now().toString(36), name: name, type: type, lat: +lat.toFixed(6), lon: +lon.toFixed(6), t: new Date().toISOString() });
+      savePins(p); document.getElementById('pinName').value = '';
+      draw(); drawPins();
+    }
+    document.getElementById('pinHere').addEventListener('click', function () {
+      if (!me) { statusEl.textContent = 'Tap Show me first, so the GPS knows where you stand.'; return; }
+      addPin(me.lat, me.lon);
+    });
+    document.getElementById('pinCenter').addEventListener('click', function () { addPin(view.lat, view.lon); });
+    function drawPins() {
+      var host = document.getElementById('pinList'); clear(host);
+      var p = loadPins();
+      if (!p.length) { host.appendChild(el('p', 'small', 'No pins yet.')); return; }
+      for (var i = 0; i < p.length; i++) (function (pin) {
+        var row = el('div', 'step');
+        var txt = el('span'); txt.appendChild(el('b', null, pin.name));
+        txt.appendChild(document.createTextNode(' (' + pin.type + ')' + (me ? ', ' + Math.round(yards(me, pin)) + ' yd away' : '')));
+        row.appendChild(txt);
+        var go = el('button', 'tool', 'Show'); go.type = 'button';
+        go.addEventListener('click', function () { follow = false; setFollowBtn(); if (view.z < 15) view.z = 16; setCenter(pin.lat, pin.lon); box.scrollIntoView({ block: 'center' }); });
+        var del = el('button', 'tool', 'Delete'); del.type = 'button'; var armed = null;
+        del.addEventListener('click', function () {
+          if (!armed) { del.textContent = 'Tap again'; armed = setTimeout(function () { armed = null; del.textContent = 'Delete'; }, 4000); return; }
+          clearTimeout(armed); savePins(loadPins().filter(function (x) { return x.id !== pin.id; })); draw(); drawPins();
+        });
+        var btns = el('span', 'row'); btns.appendChild(go); btns.appendChild(del); row.appendChild(btns);
+        host.appendChild(row);
+      })(p[i]);
+    }
+    var io = document.getElementById('pinIO');
+    document.getElementById('pinExport').addEventListener('click', function () {
+      io.value = JSON.stringify(loadPins(), null, 1);
+      io.select();
+      var done = function () { document.getElementById('pinMsg').textContent = 'Backup copied. Paste it somewhere private, like a note or an email to yourself.'; };
+      try { navigator.clipboard.writeText(io.value).then(done, function () { document.getElementById('pinMsg').textContent = 'Select the text in the box and copy it.'; }); }
+      catch (e) { document.getElementById('pinMsg').textContent = 'Select the text in the box and copy it.'; }
+    });
+    document.getElementById('pinImport').addEventListener('click', function () {
+      var msg = document.getElementById('pinMsg'), incoming;
+      try { incoming = JSON.parse(io.value); } catch (e) { msg.textContent = 'That text is not a pin backup.'; return; }
+      if (!isArr(incoming)) { msg.textContent = 'That text is not a pin backup.'; return; }
+      var have = loadPins(), ids = {}, added = 0;
+      for (var i = 0; i < have.length; i++) ids[have[i].id] = true;
+      for (var j = 0; j < incoming.length; j++) {
+        var q = incoming[j];
+        if (q && typeof q.lat === 'number' && typeof q.lon === 'number' && Math.abs(q.lat) <= 90 && Math.abs(q.lon) <= 180) {
+          var id = String(q.id || (Date.now().toString(36) + j));
+          if (!ids[id]) { have.push({ id: id, name: String(q.name || 'Pin').slice(0, 60), type: String(q.type || 'Other').slice(0, 30), lat: q.lat, lon: q.lon, t: String(q.t || '') }); ids[id] = true; added++; }
+        }
+      }
+      savePins(have); draw(); drawPins();
+      msg.textContent = added + ' pin(s) restored.';
+    });
+
+    view = loadView(); setLayerBtn(); setFollowBtn();
+    return {
+      show: function () { draw(); drawPins(); },
+      centerOn: function (lat, lon) { if (!recall(VIEW_KEY)) { view.lat = lat; view.lon = lon; view.z = 15; } draw(); },
+      stopGps: stopGps
+    };
+  })();
+
+  Sol.draw();
 
   /* ---------- wiring ---------- */
   document.body.classList.add('js');

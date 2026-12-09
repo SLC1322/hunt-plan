@@ -27,9 +27,9 @@ Each hunt holds `date`, `label`, `subtitle`, optional `rules`, `conditions`, `wi
 
 ## Tabs (Dec 8, 2026)
 
-1. Today: live National Weather Service forecast (uses the phone's location; it is stored only on the phone), the plan's rules, and the in-season table.
+1. Today: live National Weather Service forecast and pressure trend (uses the phone's location; it is stored only on the phone), sun/moon times and solunar windows (computed on the phone), the plan's rules, and the in-season table.
 2. Load-out: fixed night-before checklist from the squirrel pack lid card. Ticks are saved on the phone until Reset. Below it, the plan's gun-and-shells card. Plan lines that start with "Pack -" are not shown.
 3. Hunt plan: conditions the plan was built on, the steps, and the shooting-arc diagram.
-4. Animals. 5. Skills. 6. Land and safety.
+4. Animals. 5. Skills. 6. Land and safety: USGS aerial/topo map with GPS dot; pins are stored only in the phone's browser (never in this repo), with a copy-paste backup.
 7. Field dressing: deer, squirrel, rabbit, turkey. Our own steps and drawings, with the source guides credited.
 8. Sounds: identification only, headphones only. Clips must be the owner's own, public domain, or a license that allows sharing, with credit.
