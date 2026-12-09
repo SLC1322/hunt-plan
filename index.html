@@ -205,7 +205,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   <div class="daybar" id="daybar"></div>
   <div class="topbar">
     <button class="tool" id="nightBtn" type="button" aria-pressed="false">Night mode (red)</button>
-    <button class="tool" id="refreshBtn" type="button">Refresh plan</button>
+    <button class="tool" id="refreshBtn" type="button">Refresh page</button>
   </div>
   <p class="updated" id="updated"></p>
 </header>
@@ -588,6 +588,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 </main>
 
 <footer id="footer"></footer>
+<p class="small" style="max-width:760px;margin:6px auto 0;padding:0 16px">Page version: 8 tabs, Dec 9, 2026</p>
 <noscript><p style="padding:16px">This page needs JavaScript to show the plan.</p></noscript>
 
 <script>
@@ -1140,7 +1141,11 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   nightBtn.addEventListener('click', function () { setNight(!document.body.classList.contains('night')); });
   if (recall('huntNight') === '1') setNight(true);
   showTab(recall('huntTab') || 'today');
-  document.getElementById('refreshBtn').addEventListener('click', function () { load(); });
+  // Refresh reloads the whole page from the server (new layout AND new plan).
+  // The ?v= value makes the browser skip any copy it saved earlier.
+  document.getElementById('refreshBtn').addEventListener('click', function () {
+    location.replace(location.pathname + '?v=' + Date.now());
+  });
   load();
 })();
 </script>
