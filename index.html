@@ -21,7 +21,76 @@
   --base-font:    18px;      /* text size: raise to 20px for bigger text       */
 }
 /* ===================== END OF EDITABLE VALUES ======================== */
+</style>
 
+<script>
+/* =====================================================================
+   EDITABLE LISTS  (safe to change: the words inside the quote marks)
+   Keep every quote mark, comma and bracket. One line = one item.
+   ===================================================================== */
+
+/* LOAD-OUT CHECKLIST (Load-out tab). From the squirrel pack lid card. */
+var LOADOUT = [
+  { group: "Charge", items: [
+    "Headlamp (Petzl Tikka R+)",
+    "Spare flashlight (Olight S20 Baton)"
+  ]},
+  { group: "Restock", items: [
+    "Water: Nalgene 1 L + OD canteen filled",
+    "Alcohol fuel (Caldera kit)",
+    "Instant coffee packs",
+    "Sugar (for coffee)",
+    "Drink-mix packets (2)",
+    "Nibble",
+    "Nitrile gloves (2 pair)",
+    ".22 LR ammo",
+    "12 ga ammo",
+    "Fatwood / tinder",
+    "Hand warmers (HotHands toe warmers 1 pair, Thaw insoles 1 pair)",
+    "Mountain House meal"
+  ]},
+  { group: "Grab", items: [
+    "Gun · phone · tell someone your plan and return time"
+  ]}
+];
+
+/* ANIMAL SOUNDS (Sounds tab). Identification only.
+   To add a clip: put the web address of a sound file you may share
+   (your own, public domain, or Creative Commons) inside url: "" and
+   fill in credit, license and source. An empty url shows "No clip yet". */
+var SOUNDS = [
+  { name: "Gray squirrel",
+    hear: "Barks, chatter and a wheezing squeal when alarmed. Often answers a hawk or a hunter that moved.",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Squirrel_squealing-audio.ogg",
+    credit: "Doug Coldwell", license: "GFDL (GNU Free Documentation License)",
+    source: "https://commons.wikimedia.org/wiki/File:Squirrel_squealing-audio.ogg" },
+  { name: "Rabbit",
+    hear: "Mostly silent. Listen for a thump of the hind feet, or a loud scream when caught by a predator.",
+    url: "", credit: "", license: "", source: "" },
+  { name: "White-tailed deer",
+    hear: "A loud blowing snort when alarmed, often with stomping. Bucks grunt in the rut.",
+    url: "", credit: "", license: "", source: "" },
+  { name: "Wild turkey",
+    hear: "Gobbles at dawn in spring; yelps, clucks and purrs all year; putts when alarmed.",
+    url: "", credit: "", license: "", source: "" },
+  { name: "American crow",
+    hear: "Harsh caw-caw, often in groups. A sudden mob of crows can point to an owl or hawk.",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Corvus_brachyrhynchos_call.ogg",
+    credit: "U.S. Geological Survey", license: "Public domain (U.S. government work)",
+    source: "https://commons.wikimedia.org/wiki/File:Corvus_brachyrhynchos_call.ogg" },
+  { name: "Barred owl",
+    hear: "\"Who cooks for you, who cooks for you-all\", plus wild cackles. Common near the swamp at dawn and dusk.",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Barred_Owl_(Strix_varia)_(W1CDR0000351_BD27).ogg",
+    credit: "Tom Cosburn, British Library", license: "CC BY 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Barred_Owl_(Strix_varia)_(W1CDR0000351_BD27).ogg" },
+  { name: "Coyote",
+    hear: "Yips and howls that build into a chorus. Two or three coyotes can sound like many.",
+    url: "", credit: "", license: "", source: "" }
+];
+/* ===================== END OF EDITABLE LISTS ========================= */
+</script>
+
+<style>
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -72,7 +141,7 @@ li { margin: 3px 0; }
 .ok { border-left: 5px solid var(--safe-color); }
 .small { font-size: 0.8em; color: var(--muted-color); }
 table { width: 100%; border-collapse: collapse; font-size: 0.85em; margin: 8px 0; }
-th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--page-bg); }
+th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--page-bg); vertical-align: top; }
 th { color: var(--accent); }
 details { background: var(--page-bg); border: 1px solid var(--muted-color); border-radius: 8px;
   padding: 6px 10px; margin: 8px 0; }
@@ -86,13 +155,46 @@ summary { cursor: pointer; color: var(--accent); font-size: 0.9em; padding: 4px 
 .step:last-child { border-bottom: 0; }
 .step .time { min-width: 4.2em; }
 label.check { display: block; padding: 6px 0; }
-input[type=checkbox] { transform: scale(1.3); margin-right: 10px; }
+input[type=checkbox] { transform: scale(1.3); margin-right: 10px; accent-color: var(--accent); }
 svg text { fill: var(--text-color); font-family: Georgia, serif; }
 .svg-safe { fill: var(--safe-color); fill-opacity: 0.35; stroke: var(--safe-color); stroke-width: 2; }
 .svg-bad  { fill: var(--danger-color); fill-opacity: 0.30; stroke: var(--danger-color); stroke-width: 2; }
 .svg-line { stroke: var(--muted-color); fill: none; stroke-width: 1.5; }
 .daybar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--muted-color); font-size: 0.75em; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.progress { font-size: 0.85em; color: var(--muted-color); }
+label.check.done span { text-decoration: line-through; color: var(--muted-color); }
+
+/* ---------- Field dressing tab ---------- */
+.subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 4px; }
+.fd-pane { display: none; }
+.fd-pane.active { display: block; }
+#panel-dressing .intro { font-style: italic; color: var(--muted-color); }
+#panel-dressing .tag { font-size: 0.8em; color: var(--muted-color); }
+#panel-dressing ul.kit { margin: 4px 0; padding-left: 20px; }
+#panel-dressing ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+#panel-dressing ol.steps > li { counter-increment: s; background: var(--card-bg); border-radius: 10px;
+  padding: 10px 12px 10px 48px; margin: 8px 0; position: relative; }
+#panel-dressing ol.steps > li::before { content: counter(s); position: absolute; left: 10px; top: 10px;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--page-bg);
+  font-weight: bold; text-align: center; line-height: 28px; font-size: 0.9em; }
+#panel-dressing details.why p { margin: 6px 0 0; color: var(--muted-color); font-size: 0.95em; }
+#panel-dressing details.diagram { background: var(--card-bg); border: 0; }
+#panel-dressing svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+#panel-dressing svg .body { fill: none; stroke: var(--text-color); stroke-width: 2.5; }
+#panel-dressing svg .soft { fill: none; stroke: var(--muted-color); stroke-width: 2; opacity: 0.6; }
+#panel-dressing svg .cut { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-dasharray: 9 6; }
+#panel-dressing svg .mark { fill: var(--accent); }
+#panel-dressing svg .arrow { stroke: var(--accent); stroke-width: 3; fill: none; }
+#panel-dressing svg text { fill: var(--text-color); font-size: 15px; }
+#panel-dressing svg .num { fill: var(--page-bg); font-weight: bold; font-size: 14px; text-anchor: middle; }
+
+/* ---------- Sounds tab ---------- */
+.sound audio { width: 100%; margin: 6px 0; }
+/* The built-in player is white; in night mode tint it dark red to keep night vision. */
+body.night .sound audio { filter: invert(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.55); }
+input[type=range] { width: 100%; accent-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -113,22 +215,376 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
 
 <nav>
   <div class="tabs" role="tablist" id="tabs">
-    <button type="button" role="tab" data-tab="start" aria-selected="true">Start here</button>
-    <button type="button" role="tab" data-tab="plan" aria-selected="false">Plan</button>
-    <button type="button" role="tab" data-tab="load" aria-selected="false">Load card</button>
+    <button type="button" role="tab" data-tab="today" aria-selected="true">Today</button>
+    <button type="button" role="tab" data-tab="loadout" aria-selected="false">Load-out</button>
+    <button type="button" role="tab" data-tab="plan" aria-selected="false">Hunt plan</button>
     <button type="button" role="tab" data-tab="animals" aria-selected="false">Animals</button>
-    <button type="button" role="tab" data-tab="skill" aria-selected="false">Skill</button>
+    <button type="button" role="tab" data-tab="skill" aria-selected="false">Skills</button>
     <button type="button" role="tab" data-tab="land" aria-selected="false">Land &amp; safety</button>
+    <button type="button" role="tab" data-tab="dressing" aria-selected="false">Field dressing</button>
+    <button type="button" role="tab" data-tab="sounds" aria-selected="false">Sounds</button>
   </div>
 </nav>
 
 <main>
-  <section class="panel active" id="panel-start" role="tabpanel"></section>
+  <!-- 1. TODAY: live weather (from your phone's location) + plan rules + in season -->
+  <section class="panel active" id="panel-today" role="tabpanel">
+    <div id="today-rules"></div>
+    <h2>Weather now</h2>
+    <div class="card" id="wx">
+      <p class="small" id="wx-status">Live forecast from the National Weather Service for where your phone is.</p>
+      <div id="wx-body"></div>
+      <div class="row">
+        <button class="tool" id="wxGo" type="button">Use my location</button>
+        <button class="tool" id="wxForget" type="button" hidden>Forget location</button>
+      </div>
+      <p class="small">Your location stays on this phone. It is never saved on the website.</p>
+    </div>
+    <div id="today-plan"></div>
+  </section>
+
+  <!-- 2. LOAD-OUT: fixed checklist (edit the list at the top of this file) + today's load card -->
+  <section class="panel" id="panel-loadout" role="tabpanel">
+    <h2>Night-before load-out</h2>
+    <p class="small">Tick each item as you charge, restock or grab it. Ticks stay on this phone until you press Reset.</p>
+    <div class="row">
+      <span class="progress" id="loProgress"></span>
+      <button class="tool" id="loReset" type="button">Reset for next hunt</button>
+    </div>
+    <div id="loList"></div>
+    <div id="load-plan"></div>
+  </section>
+
+  <!-- 3-6: drawn from plan.json -->
   <section class="panel" id="panel-plan" role="tabpanel"></section>
-  <section class="panel" id="panel-load" role="tabpanel"></section>
   <section class="panel" id="panel-animals" role="tabpanel"></section>
   <section class="panel" id="panel-skill" role="tabpanel"></section>
   <section class="panel" id="panel-land" role="tabpanel"></section>
+
+  <!-- 7. FIELD DRESSING (fixed content) -->
+  <section class="panel" id="panel-dressing" role="tabpanel">
+    <h2>Field dressing</h2>
+    <div class="subtabs" id="fdTabs">
+      <button class="tool" type="button" data-fd="deer" aria-pressed="true">Deer</button>
+      <button class="tool" type="button" data-fd="squirrel" aria-pressed="false">Squirrel</button>
+      <button class="tool" type="button" data-fd="rabbit" aria-pressed="false">Rabbit</button>
+      <button class="tool" type="button" data-fd="turkey" aria-pressed="false">Turkey</button>
+    </div>
+    <div class="fd-pane" id="fd-deer">
+  <p class="intro">Now, a deer is a fine thing to bring down and a heavier thing to deal with afterward. Do the job soon and do it cleanly, for warm meat waits for no one.</p>
+
+  <div class="card warn"><strong>Before you cut.</strong> Make sure the deer is dead. Tag it the way your state requires. Put on rubber or disposable gloves.</div>
+
+  <details class="diagram">
+    <summary>Show diagram: the belly cut</summary>
+    <svg viewBox="0 0 360 400" role="img" aria-label="Deer on its back, seen from above. A dashed cut line runs along the belly midline from the rear tip of the breastbone to about three inches past the navel. A circle marks the anus at the rear.">
+      <!-- head and neck -->
+      <ellipse class="body" cx="180" cy="40" rx="26" ry="30"/>
+      <path class="body" d="M165 68 L160 110 M195 68 L200 110"/>
+      <!-- body -->
+      <ellipse class="body" cx="180" cy="215" rx="78" ry="120"/>
+      <!-- legs -->
+      <path class="body" d="M118 140 L60 110 M242 140 L300 110 M120 300 L62 345 M240 300 L298 345"/>
+      <!-- ribs / breastbone -->
+      <path class="soft" d="M180 110 L180 160"/>
+      <path class="soft" d="M180 125 q-40 8 -62 28 M180 125 q40 8 62 28 M180 145 q-40 8 -66 30 M180 145 q40 8 66 30"/>
+      <!-- diaphragm (inside) -->
+      <path class="soft" d="M112 185 q68 -22 136 0" stroke-dasharray="3 5"/>
+      <text x="268" y="205">diaphragm</text>
+      <!-- navel -->
+      <circle class="soft" cx="180" cy="232" r="4"/>
+      <text x="190" y="236" style="font-size:13px">navel</text>
+      <!-- cut line -->
+      <path class="cut" d="M180 165 L180 300"/>
+      <!-- anus -->
+      <circle class="cut" cx="180" cy="345" r="10"/>
+      <!-- markers -->
+      <circle class="mark" cx="150" cy="165" r="13"/><text class="num" x="150" y="170">1</text>
+      <text x="4" y="170">start here</text>
+      <circle class="mark" cx="150" cy="300" r="13"/><text class="num" x="150" y="305">2</text>
+      <text x="4" y="250">stop about</text><text x="4" y="268">3 in past</text><text x="4" y="286">navel</text>
+      <circle class="mark" cx="212" cy="345" r="13"/><text class="num" x="212" y="350">3</text>
+      <text x="232" y="350">anus, last</text>
+      <text x="200" y="20" style="font-size:13px">head</text>
+    </svg>
+    <p class="tag">Schematic, not to scale. The opening is about 12 to 14 inches long. Do not cut forward of the breastbone.</p>
+  </details>
+
+  <h2>Kit</h2>
+  <ul class="kit">
+    <li>Sharp knife</li>
+    <li>Rubber or disposable gloves</li>
+    <li>String (for the bladder and large intestine)</li>
+    <li>Plastic bag for the heart and liver</li>
+    <li>Paper towels and clean water if you have it</li>
+    <li>Clean sticks to prop the cavity open</li>
+  </ul>
+
+  <h2>Field dress</h2>
+  <ol class="steps">
+    <li>Come up on the deer from behind. From arm's length, touch the corner of its eye with a stick. If it blinks, it is alive. Stay clear of the hooves and antlers.
+      <details class="why"><summary>Why?</summary><p>A deer that looks dead can still kick or swing its antlers. The eye touch is a safe test from behind the animal.</p></details></li>
+    <li>Attach your tag now.
+      <details class="why"><summary>Why?</summary><p>An untagged deer can get you a citation. Do it before you get bloody hands and forget.</p></details></li>
+    <li>Put on your gloves. Roll the deer onto its back.</li>
+    <li>Find the rear tip of the breastbone (marker 1). Make a small cut through the skin there, just big enough for two fingers.</li>
+    <li>Put two fingers in the hole in a V, and lift the skin up. Turn the knife edge up. Cut down the belly midline between your fingers to about 3 inches past the navel (marker 2). Do not cut the stomach or intestines.
+      <details class="why"><summary>Other way to do it</summary><p>"Palm" the knife: hold it with the back of the blade against your wrist. Put your fist into the opening and cut from the inside out. Your fist pushes the guts away from the edge.</p></details></li>
+    <li>Roll the deer onto its side. Rake out the stomach, liver and intestines. Cut the tissue that holds them to the backbone where you need to. Do not puncture the stomach.</li>
+    <li>Cut the diaphragm all the way around the inside of the ribs.
+      <details class="why"><summary>Watch out</summary><p>Broken ribs, bone splinters, or a broadhead left from an earlier shot can cut you inside the chest. Feel ahead slowly.</p></details></li>
+    <li>Reach forward into the chest. Hold the lungs. Cut the windpipe and the esophagus (food tube) as far forward as you can reach. Pull out the heart and lungs.</li>
+    <li>Put the heart and liver in your bag if you want to keep them.</li>
+    <li>Tie string tight around the bladder and the large intestine. Cut a shallow circle around the anus (marker 3). Free the intestine and bladder from the tissue around them. Pull them gently out through the body cavity.
+      <details class="why"><summary>Why?</summary><p>The string keeps urine and feces off the meat. This is the last cut on purpose: the rest of the guts are already out of the way.</p></details></li>
+    <li>Rinse the cavity with clean, cold water if you have it. Prop it open with clean sticks. Hang the deer in shade, or get it moving to cool.</li>
+  </ol>
+
+  <div class="card warn"><strong>Things you do not need to do.</strong>
+    <ul class="kit">
+      <li>Cut the throat to bleed it. Removing the heart and lungs bleeds it well enough.</li>
+      <li>Cut out the tarsal glands (the dark tufts inside the hind legs). If you do, use a clean glove and knife after, so gland material stays off the meat.</li>
+      <li>Cut forward of the breastbone. That makes a shoulder mount harder and more costly.</li>
+    </ul>
+  </div>
+
+  <h2>Transport and cool</h2>
+  <ul class="kit">
+    <li>Keep air moving around the deer on the way home.</li>
+    <li>If processing will be delayed, put bags of ice in the cavity.</li>
+    <li>If a processor will do the work, stop here and take it to them.</li>
+    <li>To age it yourself: hold it at 34 to 38 °F for 3 to 10 days, or freeze the meat. Warmer than that, it will spoil.</li>
+  </ul>
+
+  <details class="diagram">
+    <summary>Show diagram: skinning cuts (at home)</summary>
+    <svg viewBox="0 0 360 380" role="img" aria-label="Deer hanging by its hind legs from a gambrel. Dashed lines run down the inside of each hind leg from below the hock to the belly, and down the inside of each front leg to the breastbone.">
+      <path class="soft" d="M60 20 L300 20"/>
+      <path class="body" d="M120 20 L120 40 M240 20 L240 40"/>
+      <!-- hind legs -->
+      <path class="body" d="M120 40 L135 120 M240 40 L225 120"/>
+      <!-- body hanging -->
+      <path class="body" d="M135 120 Q110 220 140 300 L220 300 Q250 220 225 120 Z"/>
+      <!-- front legs -->
+      <path class="body" d="M145 280 L105 345 M215 280 L255 345"/>
+      <!-- head -->
+      <ellipse class="body" cx="180" cy="335" rx="22" ry="30"/>
+      <!-- cuts hind legs -->
+      <path class="cut" d="M125 60 L138 125 L180 160 M235 60 L222 125 L180 160"/>
+      <!-- belly opening -->
+      <path class="cut" d="M180 160 L180 270" stroke-dasharray="2 6"/>
+      <!-- front leg cuts -->
+      <path class="cut" d="M112 335 L148 282 L180 270 M248 335 L212 282 L180 270"/>
+      <circle class="mark" cx="95" cy="70" r="13"/><text class="num" x="95" y="75">1</text>
+      <circle class="mark" cx="85" cy="320" r="13"/><text class="num" x="85" y="325">2</text>
+      <text x="250" y="80">hock</text>
+      <text x="244" y="215" style="font-size:13px">field-</text><text x="244" y="231" style="font-size:13px">dressing cut</text>
+    </svg>
+    <p class="tag">Schematic, not to scale. Cut 1 is the hind legs; cut 2 is the front legs.</p>
+  </details>
+
+  <h2>Skin (at home)</h2>
+  <ol class="steps">
+    <li>Skin as soon as you can. The meat cools faster with the hide off.</li>
+    <li>On each hind leg, cut the hide from just below the hock, down the inside of the leg, to the belly midline.</li>
+    <li>Peel the hide off the lower hind legs until you can see the hock and the big tendon behind it.</li>
+    <li>Hang the deer by its hind legs (a gambrel through the tendons works well).</li>
+    <li>Slit the hide down the inside of each front leg to the breastbone, where your first cut started.</li>
+    <li>Pull the hide down and off. Use the knife as little as you can.</li>
+    <li>Take off the head and the lower front legs at the joints, or with a saw.</li>
+    <li>Wipe the carcass with a damp cloth.</li>
+  </ol>
+
+  <details class="why"><summary>How the two guides differ on deer</summary>
+    <p>Ohio DNR (2006) uses a short belly cut and takes the anus out last, from inside. The older SW451 guide (2002) cuts around the anus first, then splits the rib cage to clean the chest. These steps follow Ohio, because the short cut keeps dirt off the meat and keeps a mount possible. If you will not mount the deer and the chest is hard to clean, splitting the ribs at home is fine.</p>
+  </details>
+    </div>
+    <div class="fd-pane" id="fd-squirrel">
+  <p class="intro">A squirrel is a small parcel, but a tidy one if you know where it unfastens. The tail is the handle, and your boot is the vise.</p>
+
+  <div class="card warn"><strong>Before you cut.</strong> Wear gloves. Check your state's rules on what you must keep with the animal.</div>
+
+  <h2>Field dress (in the woods)</h2>
+  <ol class="steps">
+    <li>Do this soon after the shot. Make a shallow cut through the belly from the bottom of the ribs to the anus. Do not cut the intestines.</li>
+    <li>Pull the guts out by hand.
+      <details class="why"><summary>Faster way</summary><p>Hold the head in one hand and the rump in the other, with the opening pointed away from you. Give one quick, sharp swing. The guts fly out.</p></details></li>
+    <li>Take out the heart, liver and lungs.</li>
+    <li>Wipe the cavity with a paper towel or cloth.</li>
+    <li>Put each squirrel in its own bag before it goes into your coat. This keeps blood off your gear.</li>
+  </ol>
+
+  <details class="diagram" open>
+    <summary>Show diagram: tail-pull skinning</summary>
+    <svg viewBox="0 0 360 330" role="img" aria-label="Squirrel lying belly down. A dashed cut runs across the base of the tail and out along the back of each hind leg. A boot holds the tail on the ground while an arrow shows the body pulled forward, out of the skin.">
+      <!-- body belly-down, head left -->
+      <ellipse class="body" cx="150" cy="150" rx="85" ry="42"/>
+      <ellipse class="body" cx="60" cy="140" rx="28" ry="22"/>
+      <path class="body" d="M42 122 l-6 -16 l14 10 M62 118 l2 -16 l8 14"/>
+      <!-- legs -->
+      <path class="body" d="M100 185 l-10 30 M120 188 l-4 30 M195 182 l15 35 M215 175 l25 35"/>
+      <!-- tail -->
+      <path class="body" d="M232 150 Q300 150 300 90 Q300 50 330 40"/>
+      <!-- cut across tail base and back of hind legs -->
+      <path class="cut" d="M228 128 L228 172 M228 172 L212 215 M228 128 L244 205"/>
+      <circle class="mark" cx="262" cy="185" r="13"/><text class="num" x="262" y="190">1</text>
+      <!-- boot -->
+      <path class="body" d="M280 115 L280 70 L305 70 L305 100 L340 108 L340 122 L280 122 Z"/>
+      <text x="262" y="58" style="font-size:13px">boot on tail</text>
+      <!-- pull arrow -->
+      <path class="arrow" d="M140 250 L40 250 M40 250 l14 -9 M40 250 l14 9"/>
+      <circle class="mark" cx="165" cy="250" r="13"/><text class="num" x="165" y="255">2</text>
+      <text x="185" y="255">pull hind legs forward</text>
+      <text x="20" y="300" style="font-size:13px">Schematic, not to scale.</text>
+    </svg>
+  </details>
+
+  <h2>Skin: tail-pull method</h2>
+  <ol class="steps">
+    <li>Lay the squirrel belly down. Cut across the base of the tail, through the skin and the tail bone, but not through the skin on the back. Then cut out along the back of each hind leg (marker 1).</li>
+    <li>Put your boot on the tail. Hold the hind legs and pull the body up and forward (marker 2). The skin peels off toward the head.</li>
+    <li>Cut off the head, feet and tail.</li>
+    <li>If you did not gut it in the woods, slit the belly and take out the guts now.</li>
+    <li>Cut off the thin belly flaps (the flank). Cut the rest into five pieces: four legs and the back (loin).</li>
+  </ol>
+
+  <div class="card"><strong>Hair on the meat?</strong> Wipe it off with a rag wet with water and a little vinegar. At home, skin before you gut, and less hair gets on the meat.</div>
+  <div class="card"><strong>Cooling.</strong> Small game does not need aging. Cook it soon, or wrap it and freeze it.</div>
+    </div>
+    <div class="fd-pane" id="fd-rabbit">
+  <p class="intro">The rabbit's skin is thin as old paper and comes away with little argument. Mind the liver, though, for it tells a tale worth reading.</p>
+
+  <div class="card warn"><strong>Wear gloves for rabbits.</strong> Rabbits can carry tularemia, a disease that can pass to people through cuts in the skin. Check the liver: if it has small white or yellow spots, do not eat the rabbit. Bury or discard it, and wash well. <span class="tag">(This caution is general hunter-safety guidance. It is not in the two source guides.)</span></div>
+
+  <h2>Field dress (in the woods)</h2>
+  <ol class="steps">
+    <li>Do this soon after the shot. Make a shallow cut through the belly from the bottom of the ribs to the anus. Do not cut the intestines.</li>
+    <li>Pull the guts out by hand.
+      <details class="why"><summary>Faster way</summary><p>Hold the ears in one hand and the rump in the other, with the opening pointed away from you. Give one quick, sharp swing. The guts fly out.</p></details></li>
+    <li>Take out the heart, liver and lungs. Look at the liver now (see the box above).</li>
+    <li>Cut off the head. Wipe the cavity with a paper towel or cloth.</li>
+    <li>Put each rabbit in its own bag before it goes into your coat.</li>
+  </ol>
+
+  <details class="diagram" open>
+    <summary>Show diagram: back-cut skinning</summary>
+    <svg viewBox="0 0 360 300" role="img" aria-label="Rabbit seen from above. A short dashed cut runs across the middle of the back. Two arrows point away from the cut: one toward the head, one toward the tail.">
+      <!-- body top view, head up -->
+      <ellipse class="body" cx="180" cy="160" rx="62" ry="95"/>
+      <ellipse class="body" cx="180" cy="55" rx="30" ry="28"/>
+      <path class="body" d="M168 32 Q162 14 156 4 M192 32 Q198 14 204 4"/>
+      <path class="body" d="M150 220 l-40 40 M210 220 l40 40 M135 110 l-40 -10 M225 110 l40 -10"/>
+      <circle class="body" cx="180" cy="262" r="10"/>
+      <!-- cut across back -->
+      <path class="cut" d="M150 160 L210 160"/>
+      <circle class="mark" cx="235" cy="160" r="13"/><text class="num" x="235" y="165">1</text>
+      <!-- arrows -->
+      <path class="arrow" d="M100 150 L100 95 M100 95 l-9 14 M100 95 l9 14"/>
+      <path class="arrow" d="M100 172 L100 230 M100 230 l-9 -14 M100 230 l9 -14"/>
+      <circle class="mark" cx="60" cy="162" r="13"/><text class="num" x="60" y="167">2</text>
+      <text x="255" y="140" style="font-size:13px">pinch skin,</text>
+      <text x="255" y="156" style="font-size:13px">cut across</text>
+      <text x="255" y="172" style="font-size:13px">the back</text>
+      <text x="20" y="290" style="font-size:13px">Schematic, not to scale.</text>
+    </svg>
+  </details>
+
+  <h2>Skin: back-cut method</h2>
+  <ol class="steps">
+    <li>Pinch up the skin in the middle of the back. Cut a short slit across it (marker 1). Cut only the skin.</li>
+    <li>Put two fingers of each hand into the slit. Pull one side toward the head and the other side toward the tail (marker 2).</li>
+    <li>Keep pulling. Work the skin off over the legs and the neck, like taking off a sweater and trousers.</li>
+    <li>Cut off the head, feet and tail.</li>
+    <li>If you did not gut it in the woods, slit the belly and take out the guts now.</li>
+    <li>Cut off the thin belly flaps. Cut the rest into five pieces: four legs and the back (loin).</li>
+  </ol>
+
+  <div class="card"><strong>Hair on the meat?</strong> Wipe it off with a rag wet with water and a little vinegar.</div>
+  <div class="card"><strong>Cooling.</strong> Small game does not need aging. Cook it soon, or wrap it and freeze it.</div>
+    </div>
+    <div class="fd-pane" id="fd-turkey">
+  <p class="intro">A turkey asks for more patience than a squirrel and less muscle than a deer. Pluck it while it is warm, or you will regret it by the second handful.</p>
+
+  <div class="card warn"><strong>Before you cut.</strong> Many states require you to keep proof of sex (such as the beard or a leg) attached until the bird is registered. Check your state's rules before you take off the head or feet.</div>
+
+  <details class="diagram" open>
+    <summary>Show diagram: where to cut</summary>
+    <svg viewBox="0 0 360 300" role="img" aria-label="Turkey seen from the side. Marks show where to remove the head and the feet, a dashed circle around the vent under the tail, and a dot at the base of the neck for the crop.">
+      <!-- body -->
+      <ellipse class="body" cx="185" cy="150" rx="105" ry="68"/>
+      <!-- neck and head, left -->
+      <path class="body" d="M95 120 Q70 90 72 55"/>
+      <circle class="body" cx="72" cy="45" r="14"/>
+      <path class="body" d="M58 45 l-14 4 l14 4"/>
+      <!-- tail fan right -->
+      <path class="body" d="M285 125 L340 70 M288 140 L350 110 M285 155 L345 160"/>
+      <!-- legs -->
+      <path class="body" d="M170 215 L165 265 M210 215 L215 265 M150 268 l30 0 M200 268 l30 0"/>
+      <!-- cut at neck -->
+      <path class="cut" d="M60 70 L95 70"/>
+      <circle class="mark" cx="40" cy="80" r="13"/><text class="num" x="40" y="85">1</text>
+      <!-- crop -->
+      <circle class="mark" cx="98" cy="118" r="6"/>
+      <circle class="mark" cx="40" cy="130" r="13"/><text class="num" x="40" y="135">2</text>
+      <text x="16" y="160" style="font-size:13px">crop</text>
+      <!-- feet cuts -->
+      <path class="cut" d="M152 250 L182 250 M200 250 L230 250"/>
+      <circle class="mark" cx="125" cy="252" r="13"/><text class="num" x="125" y="257">3</text>
+      <!-- vent -->
+      <circle class="cut" cx="280" cy="185" r="12"/>
+      <circle class="mark" cx="315" cy="205" r="13"/><text class="num" x="315" y="210">4</text>
+      <text x="290" y="235" style="font-size:13px">vent</text>
+      <text x="20" y="295" style="font-size:13px">Schematic, not to scale.</text>
+    </svg>
+  </details>
+
+  <h2>Pluck (while the bird is warm)</h2>
+  <ol class="steps">
+    <li>Pluck dry while the bird is still warm. Pull small pinches of feathers at a time.
+      <details class="why"><summary>Already cold?</summary><p>Dip the bird for a short time in water at 150 to 155 °F. Hang it to drain, then pluck. Singe off the last fine down with a flame.</p></details></li>
+  </ol>
+  <div class="card"><strong>Skin instead?</strong> Skinning is faster, but a skinned bird dries out when you cook it unless you take care. Most people keep the skin on.</div>
+
+  <h2>Draw (take out the insides)</h2>
+  <ol class="steps">
+    <li>Cut off the head (marker 1). Keep the wings on a bird this size.</li>
+    <li>Find the crop, a soft bag of food at the base of the neck (marker 2). Cut around it and pull it out.
+      <details class="why"><summary>Why?</summary><p>The crop holds the bird's last meal, and it spoils fast. <span class="tag">(General guidance; not in the two source guides.)</span></p></details></li>
+    <li>Cut off the feet at the joint (marker 3).</li>
+    <li>Cut around the vent under the tail (marker 4). Reach in and pull out all the insides.</li>
+    <li>Wipe the inside clean with paper towels or a cloth.</li>
+  </ol>
+
+  <h2>Cool and keep</h2>
+  <ul class="kit">
+    <li>Let birds cool with space around them. Do not pile them up; stacked birds spoil fast.</li>
+    <li>Draw the bird before you freeze it.</li>
+    <li>Wrap it in moisture-proof and vapor-proof wrap. Wild meat gets freezer burn faster than store meat.</li>
+    <li>Freeze at 0 °F. It keeps 9 to 10 months. Thaw in the refrigerator for 12 to 18 hours.</li>
+  </ul>
+    </div>
+    <div class="card small">
+      <b>Sources.</b> Deer: <i>Field Dressing Your Deer</i>, Ohio Department of Natural Resources, Division of Wildlife, Publication 111 (2006).
+      Squirrel, rabbit, turkey, and deer cooling: <i>Handling and Care of Game and Fish</i>, SW 451 (2002), Clemson University Cooperative Extension, Southern Regional 4-H Wildlife Literature Committee.
+      The steps here are written in our own words from those guides. The diagrams are original drawings. The tularemia and crop notes are general guidance and are marked where they appear.
+    </div>
+  </section>
+
+  <!-- 8. ANIMAL SOUNDS (edit the list at the top of this file) -->
+  <section class="panel" id="panel-sounds" role="tabpanel">
+    <h2>Animal sounds</h2>
+    <div class="card warn">
+      <p><b>Identification only. Headphones only.</b> Never play these out loud in the woods. In North Carolina, electronic calls are legal only for crows, coyotes and feral swine, and this library is not for calling anything.</p>
+      <p class="small">Wired earbuds are safest. Bluetooth earbuds can drop out and switch the sound to the phone speaker without warning.</p>
+    </div>
+    <div class="card">
+      <label for="volume"><b>Volume</b> <span class="small" id="volLabel"></span></label>
+      <input type="range" id="volume" min="0" max="100" step="5" value="30">
+      <p class="small">Starts low on purpose. Every clip plays at this level.</p>
+    </div>
+    <div id="soundList"></div>
+    <p class="small">Clips are in Ogg format: they play in Chrome on Android. Some iPhones cannot play them.</p>
+  </section>
 </main>
 
 <footer id="footer"></footer>
@@ -136,16 +592,16 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
 
 <script>
 /* =====================================================================
-   Everything below here draws the page from plan.json.
-   You can leave all of it alone. To change the words of a plan,
-   edit plan.json, not this file.
+   Everything below here runs the page. You can leave all of it alone.
+   To change a plan's words, edit plan.json (the update job does this).
+   To change the load-out list or the sounds, edit the lists at the top.
    ===================================================================== */
 (function () {
   'use strict';
 
   var PLAN_FILE = 'plan.json';
   var STALE_HOURS = 30;          // warn if the forecast is older than this
-  var state = { data: null, huntIndex: 0, tab: 'start' };
+  var state = { data: null, huntIndex: 0, tab: 'today' };
 
   /* ---------- small safe helpers (all text goes in as text, never as HTML) ---------- */
   function el(tag, cls, text) {
@@ -156,6 +612,9 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
   }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
   function isArr(x) { return Object.prototype.toString.call(x) === '[object Array]'; }
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
+  function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function forget(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
 
   // **bold** markers become <b> elements. Nothing else is interpreted.
   function rich(parent, text) {
@@ -190,7 +649,7 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
   }
   function hoverTip(parent, label, tip) {
     var s = el('span', 'hoverreveal'); s.tabIndex = 0;
-    s.appendChild(document.createTextNode(label + ' '));
+    rich(s, label + ' ');
     s.appendChild(el('span', 'tip', tip));
     s.addEventListener('click', function () { s.classList.toggle('open'); });
     parent.appendChild(s);
@@ -249,19 +708,40 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
     parent.appendChild(el('p', 'small', cap));
   }
 
-  /* ---------- panels ---------- */
-  function renderStart(h, box) {
-    var i;
+  /* ---------- plan-driven panels ---------- */
+  function renderToday(h) {
+    var rulesBox = document.getElementById('today-rules'), box = document.getElementById('today-plan'), i;
+    clear(rulesBox); clear(box);
     if (h.rules) {
       var rc = el('div', 'card warn');
       rc.appendChild(el('h2', null, h.rules.title || 'Rules'));
       list(rc, 'ol', h.rules.items);
       if (h.rules.note) para(rc, { small: h.rules.note });
-      box.appendChild(rc);
+      rulesBox.appendChild(rc);
     }
-    var c = h.conditions || {};
-    box.appendChild(el('h2', null, 'Conditions'));
-    if (c.source) para(box, c.source);
+    box.appendChild(el('h2', null, 'In season (shotgun-legal)'));
+    box.appendChild(el('p', 'small', 'From the plan for ' + (h.label || h.date) + '. Tap a name for a tip.'));
+    var items = isArr(h.in_season) ? h.in_season : [], notes = [];
+    var tbl = el('table'), hr = el('tr');
+    hr.appendChild(el('th', null, 'Animal')); hr.appendChild(el('th', null, 'Tip'));
+    tbl.appendChild(hr);
+    var rows = 0;
+    for (i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it && typeof it === 'object') {
+        var tr = el('tr'), td1 = el('td'), td2 = el('td');
+        rich(td1, it.text || ''); rich(td2, it.tip || '');
+        tr.appendChild(td1); tr.appendChild(td2); tbl.appendChild(tr); rows++;
+      } else if (it) notes.push(it);
+    }
+    if (rows) box.appendChild(tbl);
+    if (notes.length) { var nc = el('div', 'card'); list(nc, 'ul', notes); box.appendChild(nc); }
+  }
+
+  function renderPlan(h, box) {
+    var i, c = h.conditions || {};
+    box.appendChild(el('h2', null, 'Conditions for the hunt morning'));
+    if (c.source) para(box, { small: c.source });
     list(box, 'ul', c.items);
     if (c.meaning) para(box, c.meaning);
     if (isArr(c.hours) && c.hours.length) {
@@ -281,50 +761,42 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
       if (c.hours_note) para(d, { small: c.hours_note });
       box.appendChild(d);
     }
-    box.appendChild(el('h2', null, 'In season (shotgun-legal)'));
-    var ul = el('ul');
-    var items = isArr(h.in_season) ? h.in_season : [];
-    for (i = 0; i < items.length; i++) {
-      var li = el('li'), it = items[i];
-      if (it && typeof it === 'object') hoverTip(li, it.text || '', it.tip || ''); else rich(li, it);
-      ul.appendChild(li);
-    }
-    box.appendChild(ul);
-  }
-
-  function renderPlan(h, box) {
     var p = h.plan || {};
     box.appendChild(el('h2', null, p.title || 'The plan'));
     if (p.why) { var w = el('div', 'card ok'); para(w, p.why); box.appendChild(w); }
     var card = el('div', 'card'), steps = isArr(p.steps) ? p.steps : [];
-    for (var i = 0; i < steps.length; i++) {
+    for (i = 0; i < steps.length; i++) {
       var s = el('div', 'step');
       s.appendChild(el('span', 'time', steps[i].time));
       var t = el('span'); rich(t, steps[i].text); s.appendChild(t);
       card.appendChild(s);
     }
     box.appendChild(card);
-    var d = el('details');
-    d.appendChild(el('summary', null, 'Tap to open: shooting-arc diagram for the sit'));
-    compass(d, h);
-    box.appendChild(d);
+    var dd = el('details');
+    dd.appendChild(el('summary', null, 'Tap to open: shooting-arc diagram for the sit'));
+    compass(dd, h);
+    box.appendChild(dd);
   }
 
-  function renderLoad(h, box) {
-    var l = h.load || {};
-    box.appendChild(el('h2', null, 'Load card'));
-    var card = el('div', 'card'), items = isArr(l.items) ? l.items : [];
-    for (var i = 0; i < items.length; i++) {
+  // The plan's gun-and-shells card. Old "Pack - ..." lines are skipped:
+  // the fixed load-out checklist above now covers the pack.
+  function renderLoad(h) {
+    var box = document.getElementById('load-plan'); clear(box);
+    var l = h.load || {}, items = isArr(l.items) ? l.items : [], keep = [];
+    for (var i = 0; i < items.length; i++) if (!/^\s*Pack\s*-/i.test(String(items[i]))) keep.push(items[i]);
+    box.appendChild(el('h2', null, 'Gun and shells for ' + (h.label || h.date)));
+    var card = el('div', 'card');
+    for (var j = 0; j < keep.length; j++) {
       var lab = el('label', 'check'), cb = el('input');
       cb.type = 'checkbox'; lab.appendChild(cb);
-      var sp = el('span'); rich(sp, items[i]); lab.appendChild(sp);
+      var sp = el('span'); rich(sp, keep[j]); lab.appendChild(sp);
       card.appendChild(lab);
     }
     box.appendChild(card);
     if (isArr(l.warnings) && l.warnings.length) {
       var wc = el('div', 'card warn'); list(wc, 'ul', l.warnings); box.appendChild(wc);
     }
-    box.appendChild(el('p', 'small', 'The check boxes reset when you close the page. They are only for your walk through the gear.'));
+    box.appendChild(el('p', 'small', 'These boxes clear when you close the page. They are for your walk through the gun and shells.'));
   }
 
   function renderAnimals(h, box) {
@@ -367,6 +839,7 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
   }
 
   /* ---------- page-level logic ---------- */
+  var TABS = ['today', 'loadout', 'plan', 'animals', 'skill', 'land', 'dressing', 'sounds'];
   function todayStr() {
     var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
@@ -377,10 +850,12 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
     return out;
   }
   function showTab(name) {
+    if (TABS.indexOf(name) === -1) name = 'today';
     state.tab = name;
     var panels = document.querySelectorAll('.panel'), tabs = document.querySelectorAll('#tabs button');
     for (var i = 0; i < panels.length; i++) panels[i].classList.toggle('active', panels[i].id === 'panel-' + name);
     for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-tab') === name ? 'true' : 'false');
+    store('huntTab', name);
   }
   function setBanner(msgs) {
     var b = document.getElementById('banner'); clear(b);
@@ -426,7 +901,9 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
     setBanner(banners);
     document.getElementById('updated').textContent = data.generated ? 'Plan updated ' + fmtWhen(data.generated) : '';
 
-    var map = { start: renderStart, plan: renderPlan, load: renderLoad, animals: renderAnimals, skill: renderSkill, land: renderLand };
+    renderToday(h);
+    renderLoad(h);
+    var map = { plan: renderPlan, animals: renderAnimals, skill: renderSkill, land: renderLand };
     for (var name in map) if (Object.prototype.hasOwnProperty.call(map, name)) {
       var box = document.getElementById('panel-' + name); clear(box);
       map[name](h, box);
@@ -461,10 +938,192 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
       render();
     }).catch(function (e) {
       if (state.data) setStatus('Could not refresh (' + e.message + '). Showing the last plan.', true);
-      else setStatus('Could not load the plan (' + e.message + ').', true);
+      else setStatus('Could not load the plan (' + e.message + '). The Load-out, Field dressing and Sounds tabs still work.', true);
       document.getElementById('subtitle').textContent = state.data ? document.getElementById('subtitle').textContent : '';
     });
   }
+
+  /* ---------- live weather (National Weather Service, location from the phone) ---------- */
+  var WX_KEY = 'huntWxLoc';
+  var wxStatus = document.getElementById('wx-status'), wxBody = document.getElementById('wx-body');
+  var wxGo = document.getElementById('wxGo'), wxForget = document.getElementById('wxForget');
+  function getJSON(url) {
+    return fetch(url, { headers: { Accept: 'application/geo+json' } }).then(function (r) {
+      if (!r.ok) throw new Error('weather service HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function hourLabel(iso) {
+    var d = new Date(iso);
+    try { return d.toLocaleTimeString('en-US', { hour: 'numeric' }); } catch (e) { return String(d.getHours()); }
+  }
+  function drawWx(hourly, daily) {
+    clear(wxBody);
+    var dp = daily && daily.properties && isArr(daily.properties.periods) ? daily.properties.periods : [];
+    if (dp.length) {
+      var ul = el('ul');
+      for (var i = 0; i < Math.min(2, dp.length); i++) {
+        var li = el('li'); li.appendChild(el('b', null, dp[i].name + ': '));
+        li.appendChild(document.createTextNode(dp[i].shortForecast + ', ' + dp[i].temperature + '°' + (dp[i].temperatureUnit || 'F') + '.'));
+        ul.appendChild(li);
+      }
+      wxBody.appendChild(ul);
+    }
+    var hp = hourly && hourly.properties && isArr(hourly.properties.periods) ? hourly.properties.periods : [];
+    var now = Date.now(), rows = [];
+    for (var j = 0; j < hp.length && rows.length < 12; j++) {
+      if (Date.parse(hp[j].endTime) > now) rows.push(hp[j]);
+    }
+    if (!rows.length) { wxBody.appendChild(el('p', 'small', 'The weather service sent no hourly forecast.')); return; }
+    var tbl = el('table'), hr = el('tr'), heads = ['Time', 'Temp °F', 'Wind', 'Rain %', 'Sky'];
+    for (var k = 0; k < heads.length; k++) hr.appendChild(el('th', null, heads[k]));
+    tbl.appendChild(hr);
+    for (var m = 0; m < rows.length; m++) {
+      var p = rows[m], tr = el('tr');
+      var pop = p.probabilityOfPrecipitation && typeof p.probabilityOfPrecipitation.value === 'number' ? p.probabilityOfPrecipitation.value : 0;
+      tr.appendChild(el('td', null, hourLabel(p.startTime)));
+      tr.appendChild(el('td', null, p.temperature));
+      tr.appendChild(el('td', null, (p.windDirection || '') + ' ' + (p.windSpeed || '')));
+      tr.appendChild(el('td', null, pop));
+      tr.appendChild(el('td', null, p.shortForecast || ''));
+      tbl.appendChild(tr);
+    }
+    wxBody.appendChild(tbl);
+  }
+  function wxFetch(loc) {
+    wxStatus.textContent = 'Getting the forecast...';
+    getJSON('https://api.weather.gov/points/' + loc.lat + ',' + loc.lon).then(function (pt) {
+      var pr = pt && pt.properties;
+      if (!pr || !pr.forecastHourly) throw new Error('no forecast for this spot');
+      return Promise.all([getJSON(pr.forecastHourly), pr.forecast ? getJSON(pr.forecast).catch(function () { return null; }) : null]);
+    }).then(function (res) {
+      drawWx(res[0], res[1]);
+      wxStatus.textContent = 'National Weather Service forecast, checked ' + fmtWhen(new Date().toISOString()) + '.';
+      wxGo.textContent = 'Update location and forecast';
+      wxForget.hidden = false;
+    }).catch(function (e) {
+      clear(wxBody);
+      wxStatus.textContent = 'Could not get the live forecast (' + e.message + '). The Hunt plan tab has the forecast the plan was built on.';
+    });
+  }
+  function wxLocate() {
+    if (!navigator.geolocation) { wxStatus.textContent = 'This browser cannot share your location. The Hunt plan tab has the plan\'s forecast.'; return; }
+    wxStatus.textContent = 'Finding your location...';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      // Rounded to about 100 m. That is plenty for a forecast grid (2.5 km).
+      var loc = { lat: pos.coords.latitude.toFixed(3), lon: pos.coords.longitude.toFixed(3) };
+      store(WX_KEY, JSON.stringify(loc));
+      wxFetch(loc);
+    }, function (err) {
+      wxStatus.textContent = (err && err.code === 1 ? 'Location is blocked for this page. ' : 'Could not find your location. ') +
+        'The Hunt plan tab has the forecast the plan was built on.';
+    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 3600000 });
+  }
+  wxGo.addEventListener('click', wxLocate);
+  wxForget.addEventListener('click', function () {
+    forget(WX_KEY); clear(wxBody); wxForget.hidden = true; wxGo.textContent = 'Use my location';
+    wxStatus.textContent = 'Location forgotten. Tap "Use my location" to see live weather again.';
+  });
+  (function () {
+    var saved = recall(WX_KEY), loc = null;
+    try { loc = saved ? JSON.parse(saved) : null; } catch (e) { loc = null; }
+    if (loc && loc.lat && loc.lon) wxFetch(loc);
+  })();
+
+  /* ---------- load-out checklist (saved on this phone) ---------- */
+  var LO_KEY = 'huntLoadout';
+  function loState() { try { return JSON.parse(recall(LO_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function loId(group, text) { return (group + ':' + text).toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+  function loProgress() {
+    var boxes = document.querySelectorAll('#loList input'), n = 0;
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) n++;
+    document.getElementById('loProgress').textContent = n + ' of ' + boxes.length + ' ready';
+  }
+  function loDraw() {
+    var host = document.getElementById('loList'), saved = loState();
+    clear(host);
+    for (var g = 0; g < LOADOUT.length; g++) {
+      var grp = LOADOUT[g], card = el('div', 'card');
+      card.appendChild(el('h3', null, grp.group));
+      for (var i = 0; i < grp.items.length; i++) (function (text, id) {
+        var lab = el('label', 'check'), cb = el('input');
+        cb.type = 'checkbox'; cb.checked = !!saved[id];
+        lab.classList.toggle('done', cb.checked);
+        cb.addEventListener('change', function () {
+          var s = loState();
+          if (cb.checked) s[id] = 1; else delete s[id];
+          store(LO_KEY, JSON.stringify(s));
+          lab.classList.toggle('done', cb.checked);
+          loProgress();
+        });
+        lab.appendChild(cb); lab.appendChild(el('span', null, text));
+        card.appendChild(lab);
+      })(grp.items[i], loId(grp.group, grp.items[i]));
+      host.appendChild(card);
+    }
+    loProgress();
+  }
+  var loReset = document.getElementById('loReset'), loArmed = null;
+  loReset.addEventListener('click', function () {
+    if (!loArmed) {   // first tap asks; second tap within 4 seconds resets
+      loReset.textContent = 'Tap again to clear all ticks';
+      loArmed = setTimeout(function () { loArmed = null; loReset.textContent = 'Reset for next hunt'; }, 4000);
+      return;
+    }
+    clearTimeout(loArmed); loArmed = null;
+    forget(LO_KEY); loDraw();
+    loReset.textContent = 'Reset for next hunt';
+  });
+  loDraw();
+
+  /* ---------- field dressing sub-tabs ---------- */
+  var fdBtns = document.querySelectorAll('#fdTabs button');
+  function fdShow(key) {
+    for (var i = 0; i < fdBtns.length; i++) fdBtns[i].setAttribute('aria-pressed', fdBtns[i].getAttribute('data-fd') === key ? 'true' : 'false');
+    var panes = document.querySelectorAll('.fd-pane');
+    for (var j = 0; j < panes.length; j++) panes[j].classList.toggle('active', panes[j].id === 'fd-' + key);
+  }
+  for (var f = 0; f < fdBtns.length; f++) fdBtns[f].addEventListener('click', function () { fdShow(this.getAttribute('data-fd')); });
+  fdShow('deer');
+
+  /* ---------- animal sounds ---------- */
+  var VOL_KEY = 'huntVolume', vol = document.getElementById('volume');
+  var savedVol = parseInt(recall(VOL_KEY), 10);
+  if (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 100) vol.value = String(savedVol);
+  function volNow() { return parseInt(vol.value, 10) / 100; }
+  function volLabel() { document.getElementById('volLabel').textContent = vol.value + '%'; }
+  function soundsDraw() {
+    var host = document.getElementById('soundList'); clear(host);
+    for (var i = 0; i < SOUNDS.length; i++) {
+      var s = SOUNDS[i], card = el('div', 'card sound');
+      card.appendChild(el('h3', null, s.name));
+      card.appendChild(el('p', null, s.hear));
+      if (s.url) {
+        var au = el('audio');
+        au.controls = true; au.preload = 'none'; au.src = s.url;
+        au.addEventListener('play', function () {
+          this.volume = volNow();
+          var all = document.querySelectorAll('#soundList audio');
+          for (var k = 0; k < all.length; k++) if (all[k] !== this) all[k].pause();
+        });
+        au.addEventListener('volumechange', function () { if (this.volume > volNow() + 0.001) this.volume = volNow(); });
+        card.appendChild(au);
+        var cr = el('p', 'small');
+        cr.appendChild(document.createTextNode('Recording: ' + s.credit + '. License: ' + s.license + '. '));
+        if (s.source) { var a = el('a', null, 'Source'); a.href = s.source; a.target = '_blank'; a.rel = 'noopener'; a.style.color = 'inherit'; cr.appendChild(a); }
+        card.appendChild(cr);
+      } else {
+        card.appendChild(el('p', 'small', 'No clip yet. Record this one on your land and add it to the list at the top of this file.'));
+      }
+      host.appendChild(card);
+    }
+  }
+  vol.addEventListener('input', function () {
+    store(VOL_KEY, vol.value); volLabel();
+    var all = document.querySelectorAll('#soundList audio');
+    for (var k = 0; k < all.length; k++) all[k].volume = volNow();
+  });
+  volLabel(); soundsDraw();
 
   /* ---------- wiring ---------- */
   document.body.classList.add('js');
@@ -476,10 +1135,11 @@ footer { max-width: 760px; margin: 18px auto 0; padding: 0 16px; color: var(--mu
   function setNight(on) {
     document.body.classList.toggle('night', on);
     nightBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    try { localStorage.setItem('huntNight', on ? '1' : '0'); } catch (e) { /* storage may be blocked; ignore */ }
+    store('huntNight', on ? '1' : '0');
   }
   nightBtn.addEventListener('click', function () { setNight(!document.body.classList.contains('night')); });
-  try { if (localStorage.getItem('huntNight') === '1') setNight(true); } catch (e) { /* ignore */ }
+  if (recall('huntNight') === '1') setNight(true);
+  showTab(recall('huntTab') || 'today');
   document.getElementById('refreshBtn').addEventListener('click', function () { load(); });
   load();
 })();

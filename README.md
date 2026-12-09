@@ -6,7 +6,7 @@ A single-page field guide that loads its content from `plan.json`.
 
 | File | What it does | Edit it? |
 |---|---|---|
-| `index.html` | The page: layout, colors, tabs, night mode. Reads `plan.json` and draws it. | Only the color block at the top |
+| `index.html` | The page: 8 tabs, colors, night mode. Reads `plan.json` for the Today, Hunt plan, Animals, Skills and Land tabs. The Load-out, Field dressing and Sounds tabs are fixed content. | Only the color block and the two lists (load-out, sounds) at the top |
 | `plan.json` | The data: dates, conditions, steps, cards. Replaced on each update. | By the update job only |
 | `validate.js` | Checks `plan.json` before publishing. Blocks unsafe or identifying content. | No |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. | No |
@@ -24,3 +24,12 @@ A single-page field guide that loads its content from `plan.json`.
 Each hunt holds `date`, `label`, `subtitle`, optional `rules`, `conditions`, `wind`, `safe_arc`,
 `in_season`, `plan`, `load`, `animals`, `skill`, `land`, `safety`, `regs` and `gaps`.
 `validate.js` is the exact definition. Text may use `**bold**` and nothing else.
+
+## Tabs (Dec 8, 2026)
+
+1. Today: live National Weather Service forecast (uses the phone's location; it is stored only on the phone), the plan's rules, and the in-season table.
+2. Load-out: fixed night-before checklist from the squirrel pack lid card. Ticks are saved on the phone until Reset. Below it, the plan's gun-and-shells card. Plan lines that start with "Pack -" are not shown.
+3. Hunt plan: conditions the plan was built on, the steps, and the shooting-arc diagram.
+4. Animals. 5. Skills. 6. Land and safety.
+7. Field dressing: deer, squirrel, rabbit, turkey. Our own steps and drawings, with the source guides credited.
+8. Sounds: identification only, headphones only. Clips must be the owner's own, public domain, or a license that allows sharing, with credit.
