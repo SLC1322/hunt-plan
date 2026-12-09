@@ -64,15 +64,24 @@ var SOUNDS = [
     url: "https://commons.wikimedia.org/wiki/Special:FilePath/Squirrel_squealing-audio.ogg",
     credit: "Doug Coldwell", license: "GFDL (GNU Free Documentation License)",
     source: "https://commons.wikimedia.org/wiki/File:Squirrel_squealing-audio.ogg" },
+  { name: "Squirrel barks and chatter",
+    hear: "Chirps, barks and angry chatter from a squirrel warning off a person and a cat. The recordist did not name the species.",
+    url: "https://cdn.freesound.org/previews/622/622061_9619518-lq.mp3",
+    credit: "RavenWolfProds (Freesound)", license: "CC0 (public domain dedication)",
+    source: "https://freesound.org/people/RavenWolfProds/sounds/622061/" },
   { name: "Rabbit",
-    hear: "Mostly silent. Listen for a thump of the hind feet, or a loud scream when caught by a predator.",
-    url: "", credit: "", license: "", source: "" },
+    hear: "Mostly silent. Listen for a thump of the hind feet, or a loud scream when caught by a predator. This clip is the thump (a pet rabbit on bare soil).",
+    url: "https://cdn.freesound.org/previews/386/386007_4521595-lq.mp3",
+    credit: "kessir (Freesound)", license: "CC0 (public domain dedication)",
+    source: "https://freesound.org/people/kessir/sounds/386007/" },
   { name: "White-tailed deer",
     hear: "A loud blowing snort when alarmed, often with stomping. Bucks grunt in the rut.",
     url: "", credit: "", license: "", source: "" },
   { name: "Wild turkey",
-    hear: "Gobbles at dawn in spring; yelps, clucks and purrs all year; putts when alarmed.",
-    url: "", credit: "", license: "", source: "" },
+    hear: "Gobbles at dawn in spring; yelps, clucks and purrs all year; putts when alarmed. This clip is a farm turkey gobbling; a wild gobbler sounds much the same.",
+    url: "https://cdn.freesound.org/previews/233/233125_4056007-lq.mp3",
+    credit: "JarredGibb (Freesound)", license: "CC0 (public domain dedication)",
+    source: "https://freesound.org/people/JarredGibb/sounds/233125/" },
   { name: "American crow",
     hear: "Harsh caw-caw, often in groups. A sudden mob of crows can point to an owl or hawk.",
     url: "https://commons.wikimedia.org/wiki/Special:FilePath/Corvus_brachyrhynchos_call.ogg",
@@ -84,8 +93,10 @@ var SOUNDS = [
     credit: "Tom Cosburn, British Library", license: "CC BY 4.0",
     source: "https://commons.wikimedia.org/wiki/File:Barred_Owl_(Strix_varia)_(W1CDR0000351_BD27).ogg" },
   { name: "Coyote",
-    hear: "Yips and howls that build into a chorus. Two or three coyotes can sound like many.",
-    url: "", credit: "", license: "", source: "" }
+    hear: "Yips and howls that build into a chorus. Two or three coyotes can sound like many. This clip is a group near Santa Fe at night.",
+    url: "https://cdn.freesound.org/previews/711/711262_3298379-lq.mp3",
+    credit: "buzzatsea (Freesound)", license: "CC0 (public domain dedication)",
+    source: "https://freesound.org/people/buzzatsea/sounds/711262/" }
 ];
 /* ===================== END OF EDITABLE LISTS ========================= */
 </script>
@@ -583,12 +594,12 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
       <p class="small">Starts low on purpose. Every clip plays at this level.</p>
     </div>
     <div id="soundList"></div>
-    <p class="small">Clips are in Ogg format: they play in Chrome on Android. Some iPhones cannot play them.</p>
+    <p class="small">Wikimedia clips are in Ogg format (they play in Chrome on Android; some iPhones cannot). Freesound clips are MP3 and play anywhere.</p>
   </section>
 </main>
 
 <footer id="footer"></footer>
-<p class="small" style="max-width:760px;margin:6px auto 0;padding:0 16px">Page version: 8 tabs, Dec 9, 2026</p>
+<p class="small" style="max-width:760px;margin:6px auto 0;padding:0 16px">Page version: 8 tabs, Dec 9, 2026 (sounds update)</p>
 <noscript><p style="padding:16px">This page needs JavaScript to show the plan.</p></noscript>
 
 <script>
