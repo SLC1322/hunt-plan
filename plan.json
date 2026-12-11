@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated": "2026-12-11T07:12:48-05:00",
+  "generated": "2026-12-11T17:01:19-05:00",
   "hunts": [
     {
       "date": "2026-12-12",
       "label": "Saturday, Dec 12",
-      "subtitle": "Twenty-five degrees, no wind, and every frozen leaf a tattletale. Sit early, walk late.",
+      "subtitle": "Thirty degrees, no wind, and a frost that writes every footstep down. Sit where the sun will find you first.",
       "rules": {
         "title": "Saturday rules",
         "items": [
@@ -19,10 +19,10 @@
       "conditions": {
         "source": "National Weather Service point forecast",
         "items": [
-          "**Walk-in: about 26 to 28F.** About **25F at sunrise**, 31F at 8 am, 36F at 9 am. Day high near 53F.",
+          "**Walk-in: about 31 to 32F.** About **30F at sunrise**, 35F at 8 am, 39F at 9 am. Day high near 52F.",
           "Wind: **calm**. A northwest drift of 0 to 2 mph through 9 am.",
-          "Sky: **clear**, 0 to 4 percent cloud. Rain chance **0 percent**.",
-          "Humidity reaches 100 percent at 6 am. Assumption: **heavy frost** on leaves, logs, and grass.",
+          "Sky: **clear**, 1 to 3 percent cloud. Rain chance **0 percent**.",
+          "Humidity reaches 100 percent at 6 and 7 am. Assumption: **heavy frost** on leaves, logs, and grass.",
           "Sunrise **7:09 am**. Legal light **6:39 am** (sunrise minus 30 minutes). Sunset 4:52 pm.",
           "Moon: **waxing crescent, about 15 percent lit**. It rises at 10:00 am, after you are out, and sets at 8:03 pm."
         ],
@@ -30,42 +30,42 @@
         "hours": [
           {
             "hour": "4 am",
-            "temp": 29,
+            "temp": 32,
             "wind": "NW 2",
-            "cloud": 3
+            "cloud": 2
           },
           {
             "hour": "5 am",
-            "temp": 28,
-            "wind": "NW 1",
-            "cloud": 4
-          },
-          {
-            "hour": "6 am",
-            "temp": 26,
-            "wind": "NW 1",
-            "cloud": 3
-          },
-          {
-            "hour": "7 am",
-            "temp": 25,
-            "wind": "Calm",
-            "cloud": 3
-          },
-          {
-            "hour": "8 am",
             "temp": 31,
             "wind": "NW 1",
             "cloud": 2
           },
           {
-            "hour": "9 am",
-            "temp": 36,
+            "hour": "6 am",
+            "temp": 30,
             "wind": "NW 1",
-            "cloud": 0
+            "cloud": 3
+          },
+          {
+            "hour": "7 am",
+            "temp": 30,
+            "wind": "NW 1",
+            "cloud": 3
+          },
+          {
+            "hour": "8 am",
+            "temp": 35,
+            "wind": "Calm",
+            "cloud": 2
+          },
+          {
+            "hour": "9 am",
+            "temp": 39,
+            "wind": "Calm",
+            "cloud": 1
           }
         ],
-        "hours_note": "Hourly forecast issued before dawn on Friday. It may change by tonight. Wind is in mph."
+        "hours_note": "Hourly forecast issued Friday 3:08 pm. It may change by morning. Wind is in mph. Gusts were not listed."
       },
       "wind": {
         "from_deg": 315,
@@ -74,7 +74,7 @@
       },
       "safe_arc": {
         "from_deg": 290,
-        "to_deg": 30
+        "to_deg": 20
       },
       "in_season": [
         {
@@ -110,20 +110,20 @@
         "Deer: tag filled for the season. Do not shoot a deer."
       ],
       "plan": {
-        "title": "Halfway Bank Seat, then a late soft-ground walk",
-        "why": "On a still, frosty morning, cold air sinks into the low ground by the swamp, and the leaves there freeze hardest. Sit above it. Walk to the Junction, then **east along the swamp edge, past the East Slope Seat, about halfway to the northeast corner**. Turn south and go **40 to 50 yards up onto the drier bank**. Sit with your back to a wide live pine, facing **north-northwest**, looking down over the low ground to the swamp edge. The rising sun will be behind your right shoulder and will light the trunks in front of you. Assumption: with almost no wind, your scent will drift slowly downhill toward the swamp, so keep stiller than usual. This is a new spot, not one of your recent seats.",
+        "title": "Loop Bend Seat, then a late soft-ground walk",
+        "why": "On a still, frosty morning, the first sun lights the east side of the woods. Walk the loop trail to its **north bend on the east side, about halfway between the loop's north end and the feed bins**. Sit with your back to a wide live pine on the southeast side of the trail, facing **northwest**, so the rising sun is behind you and lights the trunks and limbs in front of you. Squirrels that warm up in the first sun will show against a lit trunk. Assumption: with almost no wind, your scent drifts slowly, so keep still. This is a new spot, not the Halfway Bank Seat or the West Thicket Seat.",
         "steps": [
           {
             "time": "5:50",
-            "text": "Dress for 25F: warm base layer, insulated jacket, orange vest and hat on top. Put hand warmers in your pockets now."
+            "text": "Dress for 30F: warm base layer, insulated jacket, orange vest and hat on top. Put hand warmers in your pockets now."
           },
           {
             "time": "6:05",
-            "text": "Leave the yard. Red light, orange on, gun unloaded. Main trail to the Junction, then east along the swamp edge and up onto the bank. Walk slowly. Frozen leaves are loud."
+            "text": "Leave the yard. Red light, orange on, gun unloaded. Main trail to the loop trail, then up the loop to its north bend on the east side. Walk slowly. Frozen leaves are loud."
           },
           {
             "time": "6:25",
-            "text": "Sit at the Halfway Bank Seat, back to the live pine, facing NNW. Settle for 15 minutes."
+            "text": "Sit at the Loop Bend Seat, back to the wide live pine, facing NW. Settle for 15 minutes."
           },
           {
             "time": "6:39",
@@ -131,7 +131,7 @@
           },
           {
             "time": "7:09",
-            "text": "Sunrise. Watch the treetops by the swamp light up first. Write down when the sun hits the trunks. Shots only inside your arc, WNW to NNE."
+            "text": "Sunrise. Watch the sun line slide down the trunks in front of you. Write down when it hits the first trunk. Shots only inside your arc, WNW to NNE."
           },
           {
             "time": "7:30",
@@ -139,7 +139,7 @@
           },
           {
             "time": "8:15",
-            "text": "Unload. Swap to #7.5. Walk down to the swamp edge and slowly west toward the Junction. Check every soft, unfrozen spot for woodcock or snipe. Load only to walk a spot, and shoot N or NW only."
+            "text": "Unload. Swap to #7.5. Walk north to the swamp edge and slowly west toward the Junction. Check every soft, unfrozen spot for woodcock or snipe. Load only to walk a spot, and shoot N or NW only."
           },
           {
             "time": "8:40",
@@ -163,7 +163,7 @@
           "**No 00 buckshot carried.**",
           "**Choke: Modified.**",
           "**.22 LR (optional):** head shot on a still squirrel only, with a trunk certain behind it. Never at a squirrel on frozen ground, where a bullet can skip.",
-          "**Cold and still (25F):** warm base layer, insulated jacket under the orange vest, orange warm hat, thin gloves plus mittens, hand warmers, wool socks, sit pad."
+          "**Cold and still (30F):** warm base layer, insulated jacket under the orange vest, orange warm hat, thin gloves plus mittens, hand warmers, wool socks, sit pad."
         ],
         "warnings": [
           "Never shoot a deer. Your tag is filled.",
@@ -188,18 +188,19 @@
               ]
             },
             {
-              "title": "Technique: cup and sweep",
+              "title": "Technique: follow the sun line",
               "steps": [
-                "Cup both hands behind your ears, palms forward. Sounds in front of you get louder.",
-                "Turn your head slowly, a small turn every 10 seconds: west, then northwest, north, and northeast.",
-                "Stop when you hear gnawing, a hop in the frozen leaves, or cuttings falling through branches.",
-                "Lower your hands slowly. Find the squirrel on the limbs above the sound, then pick your backstop."
+                "Squirrels warm up in the first sun. Pick the trunk or limb the sun will touch first.",
+                "Face it with the sun behind you. Keep your gun across your knees.",
+                "When the light reaches the trunk, watch the lit bark and the forks above it.",
+                "A squirrel comes out to sit in the warm spot. Wait until it is still.",
+                "Find your backstop (a trunk or the ground to the north), then shoot."
               ],
-              "note": "Move your hands slowly. A squirrel sees fast movement before it hears you."
+              "note": "Never shoot at a squirrel against open sky to the south."
             }
           ],
           "after": [
-            "Tip: still, cold air carries sound. A squirrel you hear may be farther away than it sounds.",
+            "Tip: winter squirrels sit on the sunny side of trunks. Look at the east and south faces first.",
             "Tip: never shoot into a leaf nest."
           ]
         },
@@ -219,18 +220,19 @@
               ]
             },
             {
-              "title": "Technique: read the frost track",
+              "title": "Technique: check the frost-free patches",
               "steps": [
-                "Look for a line of prints in frosted grass or leaves.",
-                "A rabbit track comes in sets of four. The two long hind prints land ahead of the two small front prints.",
-                "The long prints point the way the rabbit went.",
-                "Dark, crisp prints were made after the frost formed. Prints that are white and frosted over are older.",
-                "Follow a fresh line toward the nearest thick cover. Stop 15 yards short and wait 30 seconds, ready."
+                "Look for bare patches inside the frost, under low holly or beside a log.",
+                "A rabbit that spent the night there leaves a dry, flattened oval.",
+                "Stand still and scan the edge of the cover for an eye or an ear.",
+                "Walk the edge slowly, three steps and then a 10-second pause.",
+                "If it bolts, shoot only if it runs N or NW with the ground behind it."
               ]
             }
           ],
           "after": [
-            "Tip: unload before you climb over a frozen log to reach cover."
+            "Tip: unload before you climb over a frozen log to reach cover.",
+            "Tip: a rabbit on frost leaves dark prints. Look for prints that lead into thick cover."
           ]
         },
         {
@@ -261,7 +263,8 @@
             }
           ],
           "after": [
-            "Tip: a seep shows as a dark, wet patch with no frost on it, even at 25F."
+            "Tip: a seep shows as a dark, wet patch with no frost on it, even at 30F.",
+            "Tip: after a flush, mark where it lands. Singles often sit tight again."
           ]
         },
         {
@@ -345,7 +348,7 @@
           "name": "Raccoon and opossum",
           "paragraphs": [
             "Both are in season. Opossum has been seen here.",
-            "Today: Assumption: after a 25F night, a raccoon may sit in a den hole on a sunny trunk to warm up."
+            "Today: Assumption: after a 30F night, a raccoon may sit in a den hole on a sunny trunk to warm up."
           ],
           "details": [
             {
@@ -425,26 +428,26 @@
         "checkpoint": "Name your top spot, the evidence for it, and its safe shooting lane. If the evidence is only a guess, mark it with a question mark."
       },
       "land": {
-        "intro": "Keep building the map. Today adds the cold-morning layer: where the sun hits first and where soft ground stays open in a freeze.",
+        "intro": "Keep building the map. Today tests the sun-line idea: which trunks get sun first, and where squirrels show when they do.",
         "steps": [
           "Score today's seat for food, cover, and fresh sign, 0 to 2 points each, the same way as before.",
           "From the seat, count the leaf nests and den holes you can see.",
           "Note the time the sun first hits the trunks in front of you.",
           "On the walk, mark any soft, unfrozen spot near the swamp, plus any woodcock chalk or probe holes in it. Pace it from the Junction.",
-          "Send what you found as a message that starts with the word note and a colon. Example: note: Halfway Bank Seat scored 4 of 6, 3 leaf nests, sun on trunks 7:35, soft seep 60 steps east of the Junction with probe holes."
+          "Send what you found as a message that starts with the word note and a colon. Example: note: Loop Bend Seat scored 4 of 6, 3 leaf nests, sun on trunks 7:35, soft seep 60 steps east of the Junction with probe holes."
         ]
       },
       "safety": [
         "NEVER shoot south. The house is SW and the field is SE: no-shoot directions.",
-        "From the seat, shoot only from WNW to NNE. No shots E, even if game is there.",
+        "From the seat, shoot only from WNW to NNE. No shots E or S, even if game is there.",
         "At the feed bins, shoot N or NW only.",
         "Woodcock, quail, and crow: sky shots to the north only. Do not swing through south or east.",
         "Hunter orange hat and vest are required (Oct 17 to Jan 1). Bear season opens today and deer gun season is open, so other hunters may be out in the area.",
         "Frozen leaves, logs, and banks are slick. Unload before crossing. Never step onto swamp ice or wade for game.",
-        "About 25F: keep your fingers working. Go in if you shiver hard or your hands turn clumsy. Clumsy hands make an unsafe gun."
+        "About 30F: keep your fingers working. Go in if you shiver hard or your hands turn clumsy. Clumsy hands make an unsafe gun."
       ],
       "regs": "Check seasons, bag limits, and bird rules in the current NCWRC Regulations Digest before you hunt.",
-      "gaps": "The hourly forecast was issued before dawn on Friday and may change by tonight. Gusts were not listed, and weather hazard alerts were not checked. Heavy frost is an assumption from the forecast temperature and humidity. No field notes from your recent hunts were found, so no spot here is proven by your own sightings. Bear season dates, HIP, shot type, and plug rules, and squirrel, rabbit, and quail limits were not re-checked today."
+      "gaps": "The hourly forecast was issued Friday 3:08 pm and may change by morning. Gusts were not listed, and weather hazard alerts were not checked. Heavy frost is an assumption from the forecast temperature and humidity. No field notes from your recent hunts were found, so no spot here is proven by your own sightings. Bear season dates, HIP, shot type, and plug rules, and squirrel, rabbit, and quail limits were not re-checked today."
     }
   ]
 }
