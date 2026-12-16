@@ -1,74 +1,36 @@
 {
   "schema": 1,
-  "generated": "2026-12-12T17:53:39-05:00",
+  "generated": "2026-12-16T06:50:17-05:00",
   "hunts": [
     {
-      "date": "2026-12-13",
-      "label": "Sunday, Dec 13",
-      "subtitle": "Frost on the ground, sun on the pines, and a squirrel who also hates early mornings. Sit still and let him come.",
+      "date": "2026-12-17",
+      "label": "Thursday, Dec 17",
+      "subtitle": "A cool morning, a patient pine, and squirrels with a windy day's appetite. Guess the yards, then prove yourself wrong.",
       "rules": {
-        "title": "Sunday is not Saturday",
+        "title": "Thursday: what is open and what is not",
         "items": [
           "**Hunter orange hat and vest are required** (Oct 17 to Jan 1). Deer gun season is still open for other hunters.",
-          "**Stop by 9:30 am.** Sunday firearm hunting on private land ends then. Plan to be unloaded at 9:00.",
-          "**Migratory birds are closed on Sunday:** woodcock, snipe, crow, doves, ducks, and rails. Do not shoot any of them."
+          "**Crow is closed today.** It is open Wednesday, Friday, and Saturday only. Rails are closed.",
+          "**Dove, woodcock, snipe, and ducks are open.** You need HIP certification and a 3-shell plug for migratory birds.",
+          "**Ducks need nontoxic shot, a federal duck stamp, and the state waterfowl privilege.** Your #4 and #7.5 are treated as lead today. Pass on ducks."
         ],
-        "note": "Confirm Sunday rules and limits in the current NCWRC Regulations Digest before you go."
+        "note": "These dates come from a regulations summary site, not the official pages. Confirm them in the NCWRC Regulations Digest."
       },
       "conditions": {
-        "source": "National Weather Service point forecast",
+        "source": "Regional forecast summaries (estimate, not an hourly forecast)",
         "items": [
-          "**Walk-in: about 32F.** Frost is likely. At 9 am about 43F. The day warms to about 61F by 4 pm.",
-          "Wind: **calm** until about 5 am, then **southeast 1 to 2 mph**. No gusts listed.",
-          "Sky: partly to mostly cloudy (about 46 to 62 percent). Rain chance: **0 percent** through the morning. Rain comes Sunday night.",
-          "Sunrise **7:10 am**. Legal light **6:40 am** (sunrise minus 30 minutes). Sunset 4:52 pm.",
-          "Moon: **waxing crescent, about 22 percent lit**. It rises at 10:31 am, after you are out, and sets at 9:03 pm."
+          "**Walk-in: about 35F** (estimate). **9 am: low 40s** (estimate). The high is near 50 to 55F.",
+          "Wind: **light from the west or southwest early** (estimate). It may swing to the **south** and build during the day. Check your thread at the seat.",
+          "Sky and rain: one source says sunny, with showers Thursday night. Another lists a **40 percent** chance of light rain for the day. Carry a light shell.",
+          "Sunrise **7:13 am**. Legal light **6:43 am** (sunrise minus 30 minutes). Sunset 4:54 pm.",
+          "Moon: **first quarter, about half lit**. It sets just after midnight and rises at 12:12 pm, after you are out."
         ],
-        "meaning": "Assumption: a frosty, still start means squirrels wait for the sun to hit the pines, then feed hard from about 7:20 to 9:00 as it warms into the 40s. Rabbits likely sit on sunny, frost-free patches.",
-        "hours": [
-          {
-            "hour": "4 am",
-            "temp": 32,
-            "wind": "Calm",
-            "cloud": 46
-          },
-          {
-            "hour": "5 am",
-            "temp": 32,
-            "wind": "Calm",
-            "cloud": 51
-          },
-          {
-            "hour": "6 am",
-            "temp": 32,
-            "wind": "SE 1",
-            "cloud": 48
-          },
-          {
-            "hour": "7 am",
-            "temp": 32,
-            "wind": "SE 1",
-            "cloud": 50
-          },
-          {
-            "hour": "8 am",
-            "temp": 36,
-            "wind": "SE 1",
-            "cloud": 62
-          },
-          {
-            "hour": "9 am",
-            "temp": 43,
-            "wind": "SE 2",
-            "cloud": 59
-          }
-        ],
-        "hours_note": "Hourly values are from the point forecast issued Friday afternoon, so they may shift a little. Wind is in mph. No gusts were listed."
+        "meaning": "Assumption: Wednesday is gusty, so squirrels and rabbits likely fed less. A calmer, cool Thursday morning should bring them out to feed, mostly from about 7:15 to 9:00. Weather matters more than the moon."
       },
       "wind": {
-        "from_deg": 135,
-        "mph": 1,
-        "label": "Light SE, 1 to 2 mph (calm until about 5 am)"
+        "from_deg": 250,
+        "mph": 4,
+        "label": "Light W to SW early (estimate), may turn S later"
       },
       "safe_arc": {
         "from_deg": 290,
@@ -77,279 +39,397 @@
       "in_season": [
         {
           "text": "**Gray squirrel** (main) and fox squirrel",
-          "tip": "On a frosty morning, wait for the sun to hit the trunks. Squirrels follow the light."
+          "tip": "After a windy day, check the ground for blown-down cones and fresh feeding."
         },
         {
           "text": "**Rabbit**",
-          "tip": "Check sunny, frost-free patches at the base of brush. Rabbits sit there to warm up."
+          "tip": "Walk the sheltered side of thick cover, out of the wind."
         },
         {
           "text": "**Quail** (bonus)",
-          "tip": "Listen for a soft whistle at first light. A covey calls to regroup."
+          "tip": "Look for small three-toed tracks in soft soil by the bins."
+        },
+        {
+          "text": "**Woodcock** (limit 3)",
+          "tip": "Damp, soft ground under thick brush."
+        },
+        {
+          "text": "**Snipe** (limit 8)",
+          "tip": "Open mud by the water."
+        },
+        {
+          "text": "**Dove** (limit 15)",
+          "tip": "Sunny bare limbs after the frost or chill lifts."
+        },
+        {
+          "text": "**Ducks** (pass with your shells)",
+          "tip": "Watch and count only. Note the flight direction for your map."
         },
         {
           "text": "**Raccoon and opossum**",
-          "tip": "Look for a hollow limb or den hole on a sunny trunk."
+          "tip": "Check the base of den trees for fresh scratches."
         },
-        "Closed today (Sunday): woodcock, snipe, crow, dove, ducks, and rails.",
-        "Bear (open Dec 12 to Dec 27 for other hunters) and bobcat (open) are awareness only. Give a bear space and back away.",
+        "Closed today: crow and rails.",
+        "Geese and swans: leave them. Zone and permit rules were not confirmed.",
+        "Bear (open for other hunters) and bobcat (open) are awareness only. Give a bear space and back away.",
         "Deer: tag filled for the season. Do not shoot a deer."
       ],
       "plan": {
-        "title": "Pine Aisle Seat, then a slow loop to the bins",
-        "why": "Walk the main trail toward the Junction. Before you reach it, find the stand of **pines between the main trail and the loop trail**, in the north third of the property. Look for an open aisle between the trunks and a wide live pine on its **south side**. Sit with your back to that pine, facing **north**. Cone scales on the ground in front of you mean feeding. The low sun comes from the southeast behind you and warms the trunks ahead. A light southeast breeze carries your scent north, so keep still and keep your hands down. This is a new spot, not the Oak Pocket Seat or the Loop Bend Seat.",
+        "title": "Middle Loop Log Seat, then soft ground and the bins",
+        "why": "Find a **downed log or a wide live pine** on the middle stretch of the loop trail, a few steps inside the woods. You need a **clear window to the north and northwest** and pines in front of you. Sit facing **north-northwest**. A west or southwest breeze carries your scent off to the side, not into the trees ahead. The sun comes up behind your right side and lights the trunks. This is a new seat. If no good log is there, use any wide live pine with that same window.",
         "steps": [
           {
-            "time": "6:00",
-            "text": "Dress for 32F. Base layer, jacket, orange vest and hat on top. Gun stays unloaded."
+            "time": "6:05",
+            "text": "Dress for 35F. Orange vest and hat on top. Pack the light shell. Gun stays unloaded."
           },
           {
-            "time": "6:10",
-            "text": "Leave the yard. Red light, orange on. Walk the main trail toward the Junction. Count your steps to the pine aisle and write the number down."
+            "time": "6:15",
+            "text": "Leave the yard with a red light. Walk to the middle of the loop trail. Stay out from under hanging limbs."
           },
           {
-            "time": "6:25",
-            "text": "Sit with your back to the wide pine, facing north. Settle for 15 minutes. Gun across your knees."
+            "time": "6:30",
+            "text": "Sit with your back to solid wood, facing north-northwest. Hang a short thread and check the wind."
           },
           {
-            "time": "6:40",
-            "text": "Legal light. Load #4. Plug in. Scan the ground for fresh cone scales and the trunks for movement."
+            "time": "6:43",
+            "text": "Legal light. Load #4. Plug in. Pick your 25 and 35 yard landmarks and write your guesses."
           },
           {
-            "time": "7:10",
-            "text": "Sunrise. Watch which trunk the sun touches first. Write down the time. Shots only inside your arc, WNW to NNE."
+            "time": "7:13",
+            "text": "Sunrise. Watch the lit trunks and listen for falling cone scales. Shoot only from WNW to NNE."
           },
           {
-            "time": "7:45",
-            "text": "If you have seen no squirrel, slide 30 steps along the aisle toward the north. Sit again for 15 minutes."
+            "time": "8:05",
+            "text": "Unload. Pace to your landmarks and write the true distances."
           },
           {
             "time": "8:15",
-            "text": "Unload. Walk to the loop trail and east toward the feed bins. Stop every 10 steps for 10 seconds."
+            "text": "Walk north to the swamp edge. Load #7.5 there. Go slowly over soft ground for woodcock and snipe, **W, N, or NE shots only**."
           },
           {
-            "time": "8:35",
-            "text": "Load at the bins. Rabbit and quail push in the weeds, **N or NW only**."
+            "time": "8:40",
+            "text": "Unload. Walk the loop to the feed bins."
           },
           {
-            "time": "8:55",
-            "text": "Unload. Check the chamber. Walk out. Score today's seat on your map."
+            "time": "8:45",
+            "text": "Load. Rabbit and quail push at the bins, **N or NW only**."
           },
           {
             "time": "9:00",
-            "text": "**Unloaded and out. Sunday hard stop is 9:30.** Cool any game before you go inside."
+            "text": "Unload, check the chamber, and walk out. Score the seat on your map."
           }
         ]
       },
       "load": {
         "items": [
-          "**In the gun: #4 for squirrel.** Plug in. Choke: **Modified**.",
-          "**Right pocket: #7.5** for a close rabbit or quail. Swap only at the bins, after you unload.",
+          "**In the gun at the seat: #4** for squirrel. Plug in. Choke: **Modified**.",
+          "**Right pocket: #7.5** for woodcock, snipe, dove, quail, or a close rabbit. Unload before you swap.",
           "**Slugs: zipped in a separate pocket.** Bear defense only. **No 00 buckshot carried.**",
           "**.22 LR (optional):** head shot on a still squirrel only, with a trunk or the ground certain behind it.",
-          "**Clothing (34F rising to mid 40s):** base layer, mid layer you can take off, orange vest and hat, thin gloves, wool socks, sit pad."
+          "**Clothing (35F rising to the 40s):** base layer, warm mid layer, light rain shell, orange vest and hat, thin gloves, wool socks, sit pad."
         ],
         "warnings": [
           "Never shoot a deer. Your tag is filled.",
-          "Unload before you cross a log, ditch, or slope.",
-          "A bird or rabbit that runs or flies south, east, or low toward the house or field: let it go."
+          "Do not shoot a duck with the shells in this plan.",
+          "A bird or rabbit that goes south, southeast, or low toward the house or field: let it go."
         ]
       },
       "animals": [
         {
           "name": "Gray squirrel and fox squirrel",
           "paragraphs": [
-            "Your steadiest game. Grays use the pines, holly, and oaks. A fox squirrel may show in open pines.",
-            "Today: frosty and still. Assumption: squirrels stay in the nest until the sun warms the trunks, then feed fast. Expect the best action from about 7:20 to 9:00."
+            "Your steadiest game. Grays use pines, holly, and oaks. A fox squirrel may show in open pines.",
+            "Today: cool and calmer after wind. Assumption: they come down and feed well in the first two hours."
           ],
           "details": [
             {
               "title": "Shot and load",
               "steps": [
                 "#4 at 20 to 35 yards, head and neck.",
-                "Wait for a trunk or the ground behind it. Never shoot at a squirrel against open sky to the south.",
+                "Trunk or ground must be behind the squirrel.",
                 "With the .22 LR, only a still squirrel with that backstop."
               ]
             },
             {
-              "title": "Technique: follow the sun line",
+              "title": "Technique: read each trunk top down",
               "steps": [
-                "Note which trunks the sun touches first.",
-                "Face those trunks. Squirrels climb to warm bark and sit on it.",
-                "Stay still with the gun across your knees.",
-                "When a squirrel stops to feed, check the trunk behind it.",
-                "If the backstop is good and it is inside your arc, shoot."
+                "Pick one trunk.",
+                "Start at the top and move your eyes down slowly.",
+                "Stop at each fork and limb joint for a few seconds.",
+                "Look for a tail edge, an ear, or a shape that does not match the bark.",
+                "Move to the next trunk. Turn your eyes first, then your head."
               ],
               "note": "Never shoot into a leaf nest."
             }
           ],
           "after": [
-            "Tip: after a shot, wait 10 minutes. Another squirrel may come to the same trunk.",
-            "Tip: mark where the squirrel falls against a tree before you walk to it."
+            "Tip: a flicking tail and loud bark mean he sees something. Freeze and wait.",
+            "Tip: falling cone scales point to a feeder above."
           ]
         },
         {
           "name": "Rabbit",
           "paragraphs": [
-            "Cottontails use holly, downed limbs, and the weedy cover by the feed bins.",
-            "Today: frost. Assumption: rabbits feed at dawn, then sit on sunny, thawed patches in cover."
+            "Cottontails use holly, downed limbs, and weedy cover by the feed bins.",
+            "Today: Assumption: after a windy day they feed late, then tuck into sheltered cover."
           ],
           "details": [
             {
               "title": "Shot and load",
               "steps": [
                 "#4 or #7.5 at 15 to 25 yards.",
-                "Ground behind the rabbit.",
-                "If it runs south, let it go."
+                "Ground behind the rabbit."
               ]
             },
             {
-              "title": "Technique: read the frost",
+              "title": "Technique: walk the sheltered side",
               "steps": [
-                "Walk the edge of the cover slowly.",
-                "Look for a bare, dark patch in the white frost. A rabbit may have sat there.",
-                "Look low, under brush, for an eye or an ear.",
-                "Stop every 3 steps for 10 seconds.",
-                "Shoot only when it stops, with the ground behind it."
+                "Check which way the breeze blows.",
+                "Walk the side of the brush that is out of the wind.",
+                "Go 3 steps, then stop for 10 seconds.",
+                "Look low for a round dark eye.",
+                "Shoot only with a safe lane to the N or NW."
               ]
             }
           ],
           "after": [
-            "Tip: unload before you climb over a log to reach cover.",
-            "Tip: round, green pellets that are still moist mean a rabbit used the spot today."
+            "Tip: a fresh, clean-cut twig at an angle is rabbit feeding sign."
           ]
         },
         {
           "name": "Quail (bonus)",
           "paragraphs": [
-            "Bobwhite. No covey is logged here. Check where thick brush meets weeds near the feed bins.",
-            "Today: Assumption: a covey that spent a cold night in a tight ring stays put until the sun warms the weeds."
+            "Bobwhite. No covey is logged here. Check thick brush beside weeds.",
+            "Today: Assumption: a covey feeds in sunny weeds after the chill lifts."
           ],
           "details": [
             {
               "title": "Shot and load",
               "steps": [
-                "#7.5, or the #4 already loaded.",
-                "Only birds flying N or NW with no house or field in line."
+                "#7.5 at 15 to 30 yards.",
+                "Pick one bird. Shoot only N or NW at the bins."
               ]
             },
             {
-              "title": "Technique: listen first",
+              "title": "Technique: check the soft soil",
               "steps": [
-                "Stand still at the edge of the weeds for 2 minutes.",
-                "Listen for a soft, rising whistle or a low chatter.",
-                "If you hear it, note the direction and walk slowly toward it from the south.",
-                "When a bird flushes, keep your feet set. Pick one bird. Never shoot into the group."
+                "Look for small tracks with three forward toes.",
+                "Look for tiny bare scrapes where birds dusted.",
+                "If the sign is fresh, slow down and keep the gun ready."
               ]
             }
           ],
           "after": [
-            "Tip: a quail that flies south or low toward the field is a no-shot."
+            "Tip: note the time and place of any whistle for your map."
+          ]
+        },
+        {
+          "name": "Woodcock",
+          "paragraphs": [
+            "A plump, long-billed bird of damp thickets. Open Dec 10 to Jan 30. Limit 3.",
+            "Today: Assumption: ground that stays unfrozen near the swamp holds birds that probe for worms."
+          ],
+          "details": [
+            {
+              "title": "Shot and load",
+              "steps": [
+                "#7.5 at 15 to 30 yards.",
+                "Let the bird clear the brush. Shoot only W, N, or NE."
+              ]
+            },
+            {
+              "title": "Technique: walk straight to a fall",
+              "steps": [
+                "Mark the exact spot with a tree behind it.",
+                "Do not look away.",
+                "Unload if the ground is rough.",
+                "Walk straight there. The bird matches dead leaves well.",
+                "If you do not see it, hang your hat and search in small circles."
+              ]
+            }
+          ],
+          "after": [
+            "Tip: do not shoot a bird you cannot mark."
+          ]
+        },
+        {
+          "name": "Snipe",
+          "paragraphs": [
+            "A slim, striped, long-billed bird of open mud. Open through Feb 27. Limit 8.",
+            "Today: Assumption: mud by the beaver water is the only likely place."
+          ],
+          "details": [
+            {
+              "title": "Shot and load",
+              "steps": [
+                "#7.5 at 20 to 35 yards.",
+                "Shoot only W, N, or NE, away from any person."
+              ]
+            },
+            {
+              "title": "Technique: wait for the return",
+              "steps": [
+                "A flushed snipe often circles high.",
+                "Stand still beside a tree for 5 minutes.",
+                "Watch for it to drop back toward the same mud.",
+                "Note where it lands. Do not wade."
+              ]
+            }
+          ],
+          "after": [
+            "Tip: shoot only if you can reach the bird from firm ground."
+          ]
+        },
+        {
+          "name": "Dove",
+          "paragraphs": [
+            "Mourning dove. Open again from Dec 16. Limit 15.",
+            "Today: Assumption: doves rest on sunny limbs and feed in open ground. Few are likely in thick woods."
+          ],
+          "details": [
+            {
+              "title": "Shot and load",
+              "steps": [
+                "#7.5 at 20 to 35 yards.",
+                "Sky shots to the north only. Birds over the field to the SE are a no-shot."
+              ]
+            },
+            {
+              "title": "Technique: listen for the wings",
+              "steps": [
+                "Listen for a sharp whistle of wings.",
+                "Find the bird before you move the gun.",
+                "Mount only when it is in your safe arc."
+              ]
+            }
+          ],
+          "after": [
+            "Tip: a dead limb in early sun is worth a second look."
+          ]
+        },
+        {
+          "name": "Ducks",
+          "paragraphs": [
+            "Coastal zone duck season opens today. It needs nontoxic shot and waterfowl papers.",
+            "Your shells for this hunt do not qualify. Watch, do not shoot."
+          ],
+          "details": [
+            {
+              "title": "Technique: count the flights",
+              "steps": [
+                "At first light, listen for wings and calls over the swamp.",
+                "Count the ducks and note the direction.",
+                "Note the time. It helps you plan a future steel-shot morning."
+              ]
+            }
+          ],
+          "after": [
+            "Tip: a wood duck gives a rising squeal in flight."
           ]
         },
         {
           "name": "Raccoon and opossum",
           "paragraphs": [
             "Both are in season. Opossum has been seen here.",
-            "Today: Assumption: both are asleep by sunrise, so you will most likely see only sign."
+            "Today: Assumption: you will most likely see only sign."
           ],
           "details": [
             {
               "title": "Shot and load",
               "steps": [
-                "#4 to the head at 20 yards or less, with the ground or a solid trunk behind.",
-                "An animal high in a tree has sky behind it. Let it be.",
+                "#4 to the head at 20 yards or less, with ground or solid trunk behind.",
                 "Confirm it is dead before you touch it. Wear gloves."
               ],
               "note": "Leave any animal that acts sick or dazed."
             },
             {
-              "title": "Technique: find the den hole",
+              "title": "Technique: read the den tree base",
               "steps": [
-                "Look at sunny trunks and big limbs for a dark hole.",
-                "Look for worn, smooth bark or scratches around the hole.",
-                "Look for hair or droppings at the base of the tree.",
-                "Mark the tree on your map. Do not put a hand or your face in the hole."
+                "Look for fresh claw scratches low on the bark.",
+                "Look for a worn path to the trunk.",
+                "Mark the tree. Do not reach into any hole."
               ]
             }
           ],
           "after": [
-            "Tip: never put a hand or your face in a hole or log."
+            "Tip: fresh scratches show pale wood under the bark."
           ]
         }
       ],
       "skill": {
-        "title": "Late-season review: map your best spots",
-        "principle": "**What you saw beats what a plan guessed.** Review your own hunts, make one rule for each spot, then test the rule.",
+        "title": "Judge the range before the shot",
+        "principle": "**Know the distance before the animal arrives.** Set known landmarks while nothing is moving. Then compare the animal to the landmark, not to a guess.",
         "sections": [
           {
-            "title": "1. Draw the base map",
+            "title": "1. Learn your pace (at home)",
             "steps": [
-              "Take one sheet of paper. Put north at the top.",
-              "Draw the swamp across the north end.",
-              "Mark house SW and field SE.",
-              "Draw the main trail, the Junction, the loop trail, and the feed bins."
+              "Lay your 10 foot cord on flat ground three times in a line. That is 10 yards.",
+              "Walk it at your normal pace and count the steps.",
+              "Walk it two more times. Use the average."
             ]
           },
           {
-            "title": "2. Mark only what you saw",
+            "title": "2. Guess first (at the seat)",
             "steps": [
-              "S for a squirrel seen. R for a rabbit or rabbit sign.",
-              "F for feed sign, such as cone scales or nut hulls.",
-              "N for a leaf nest or den hole.",
-              "Add the date if you remember it. Leave unknown areas blank."
+              "Pick one trunk you think is 25 yards away, inside your arc.",
+              "Pick one you think is 35 yards away.",
+              "Write both guesses down."
             ]
           },
           {
-            "title": "3. Score each spot",
+            "title": "3. Check (after the sit)",
             "steps": [
-              "Give 0 to 2 points for food.",
-              "Give 0 to 2 points for cover.",
-              "Give 0 to 2 points for fresh sign.",
-              "Check for a safe north shot. No safe shot means cross the spot off."
+              "Unload the gun.",
+              "Pace to each trunk and count.",
+              "Turn steps into yards.",
+              "Write the error, long or short."
             ]
           },
           {
-            "title": "4. Make a rule and test it",
+            "title": "4. Use it",
             "steps": [
-              "Circle your top three spots.",
-              "Write one sentence for each: When the weather is ___, I expect ___ here.",
-              "On your next hunt, sit one spot and see if the rule holds.",
-              "Change the rule if the woods disagree."
+              "Inside the 25 yard trunk: take the shot if the backstop is good.",
+              "Between the trunks: shoot only a still squirrel.",
+              "Past the 35 yard trunk: do not shoot with #4."
             ]
           }
         ],
         "details": [
           {
-            "title": "Reflect first (2 minutes)",
+            "title": "Reflect (2 minutes)",
             "paragraphs": [
-              "You have sat many spots this season. Which one showed you the most squirrels or sign? What was the weather that day? Which spot would you go back to first, and why?"
+              "Did you guess long or short? Did the light or a downhill slope change it? Low light and open lanes can fool the eye. Your own error is the lesson."
+            ]
+          },
+          {
+            "title": "Why this matters",
+            "paragraphs": [
+              "Past about 35 yards, a shot pattern spreads and loses force. That wounds more squirrels than it takes. Test your own gun on paper to learn its real limit."
             ]
           }
         ],
-        "checkpoint": "Name your top spot, the evidence for it, and its safe shooting lane. If the evidence is only a guess, mark it with a question mark."
+        "checkpoint": "At a new tree, call the distance out loud. Then pace it. Pass if you are within 5 yards, three times in a row."
       },
       "land": {
-        "intro": "Keep building the map. Today you score a new seat and look for sun on the trunks.",
+        "intro": "A windy day leaves clues. Read what fell and measure your new seat.",
         "steps": [
-          "Score today's seat for food, cover, and fresh sign, 0 to 2 points each.",
-          "From the seat, count the leaf nests and den holes you can see.",
-          "Note the time the sun first hits the trunks in front of you.",
-          "Look for soft, thawed ground or frost-free patches. Pace them from the Junction and mark them on your map.",
-          "Send what you found as a message that starts with the word note and a colon. Example: note: Pine Aisle Seat scored 4 of 6, 2 leaf nests, sun on trunks 7:30, frost-free patch 25 steps north."
+          "Look under the pines for fresh green cones, clipped twigs, and new cone scales.",
+          "Note any broken or hanging limbs. Do not sit under them.",
+          "Score the seat for food, cover, and fresh sign, 0 to 2 points each.",
+          "Pace from the loop trail to the seat and mark it on your map.",
+          "Send what you found as a message that starts with the word note and a colon. Example: note: Log Seat scored 3 of 6, guessed 25 yards and it was 19."
         ]
       },
       "safety": [
         "NEVER shoot south. The house is SW and the field is SE: no-shoot directions.",
-        "From the seat, shoot only from WNW to NNE. No shots E or S, even if game is there.",
+        "From the seat, shoot only from WNW to NNE. On the swamp walk, shoot only W, N, or NE.",
         "At the feed bins, shoot N or NW only.",
         "Sky shots only to the north.",
-        "Hunter orange hat and vest are required (Oct 17 to Jan 1). Deer gun season and bear season are open for other hunters, so people may be out in the area.",
-        "**Sunday hard stop is 9:30 am.** Be unloaded and out by 9:00.",
-        "Rain is not expected, but damp logs and banks are slick. Unload before crossing. Never step onto swamp ice or wade for game."
+        "Hunter orange hat and vest are required (Oct 17 to Jan 1). Deer and bear seasons are open for other hunters.",
+        "Watch overhead for limbs loosened by wind. Damp logs and banks are slick. Unload before crossing. Never wade for game."
       ],
-      "regs": "Check seasons, bag limits, and Sunday rules in the current NCWRC Regulations Digest before you hunt.",
-      "gaps": "The forecast table was issued Friday afternoon, so the hourly values may shift a little. Gusts and weather alerts were not listed. Frost is an assumption. No field notes from your recent hunts were found, so no spot is proven by your own sightings. Squirrel, rabbit, and quail limits and bear season dates were not re-checked today."
+      "regs": "Check seasons, bag limits, licenses, and migratory bird rules in the current NCWRC Regulations Digest before you hunt.",
+      "gaps": "No current National Weather Service forecast could be loaded (only old copies), so temperature and wind are estimates from regional summaries, and there is no hourly table. The sources disagree on rain. Check the live forecast on the Today tab tonight. Season dates came from a regulations summary site. Dove, woodcock, and snipe limits are carried from earlier checks. Goose zone not confirmed. No hunting notes were found from the past week."
     }
   ]
 }
