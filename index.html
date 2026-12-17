@@ -98,6 +98,82 @@ var SOUNDS = [
     credit: "buzzatsea (Freesound)", license: "CC0 (public domain dedication)",
     source: "https://freesound.org/people/buzzatsea/sounds/711262/" }
 ];
+
+/* FIELD ID GUIDE (Animals tab). photo = the file name on Wikimedia Commons.
+   Every photo here is public domain or Creative Commons; keep credit and license with it.
+   look = what to look for, one short point per line. */
+var ID_GROUPS = [
+  { group: "Small game", animals: [
+    { id: "gray-squirrel", name: "Gray squirrel", photo: "Sciurus_carolinensis2.jpg",
+      credit: "Ken Thomas", license: "Public domain",
+      look: ["Gray back, white belly.", "Tail edged with white or silver.", "About 1 lb. Most common squirrel in your pines."] },
+    { id: "fox-squirrel", name: "Fox squirrel", photo: "Fox_Squirrel_(14539535789).jpg",
+      credit: "Gary Eslinger, U.S. Fish and Wildlife Service", license: "Public domain",
+      look: ["Up to twice the size of a gray.", "Rusty-orange belly and tail edges.", "In the coastal Southeast, often dark or black with a white nose and ears."] },
+    { id: "cottontail", name: "Eastern cottontail", photo: "Eastern_cottontail_rabbit_in_grass.jpg",
+      credit: "James William R, U.S. Fish and Wildlife Service", license: "Public domain",
+      look: ["Brown-gray, with long ears.", "White cotton-ball tail flashes as it runs.", "Hops; likes field edges and brush piles."] },
+    { id: "marsh-rabbit", name: "Marsh rabbit", photo: "Lower_Keys_marsh_rabbit.jpg",
+      credit: "Chad Anderson, U.S. Fish and Wildlife Service (Florida Keys subspecies shown)", license: "Public domain",
+      look: ["Darker and smaller than a cottontail, with short ears.", "Small dark tail: little or no white showing.", "Often walks instead of hops; swims well. Look for it at the swamp edge."] },
+    { id: "raccoon", name: "Raccoon", photo: "Raccoon_climbing_in_tree.jpg",
+      credit: "U.S. Fish and Wildlife Service", license: "Public domain",
+      look: ["Black mask, ringed tail.", "Tracks look like small human hands.", "Mostly active at night; dens in hollow trees."] },
+    { id: "opossum", name: "Opossum", photo: "Opossum_(16701021016).jpg",
+      credit: "U.S. Fish and Wildlife Service, Southeast Region", license: "Public domain",
+      look: ["White face, pink nose, gray body.", "Bare, rat-like tail.", "Slow; may play dead when cornered."] }
+  ]},
+  { group: "Birds", animals: [
+    { id: "bobwhite", name: "Bobwhite quail", photo: "Colinus_virginianus_USFWS.jpg",
+      credit: "Steve Maslowski, U.S. Fish and Wildlife Service", license: "Public domain",
+      look: ["Small, round, chicken-like bird.", "Male: white throat and eye stripe. Female: buff.", "Coveys burst up all at once from cover."] },
+    { id: "woodcock", name: "American woodcock", photo: "American_Woodcock_Scolopax_minor.jpg",
+      credit: "guizmo_68 (Flickr)", license: "CC BY 2.0",
+      look: ["Plump, short legs, very long bill.", "Dead-leaf brown and buff; eyes set far back.", "Wet woods. Wings twitter when it flushes."] },
+    { id: "snipe", name: "Wilson's snipe", photo: "Wilson's_Snipe_on_a_fencepost,_central_Utah.jpg",
+      credit: "Talshiarr (English Wikipedia)", license: "CC BY-SA 2.5",
+      look: ["Slimmer than a woodcock, also long-billed.", "Bold stripes on head and back.", "Open wet ground. Zig-zags on the flush with a raspy call."] },
+    { id: "dove", name: "Mourning dove", photo: "Mourning_Dove.jpg",
+      credit: "Ken Thomas", license: "Public domain",
+      look: ["Slim, tan-gray, small head.", "Long pointed tail with white edges.", "Wings whistle on take-off."] },
+    { id: "crow", name: "American crow", photo: "American_Crow-27527-1.jpg",
+      credit: "Ken Thomas", license: "Public domain",
+      look: ["All black, including bill and legs.", "Fan-shaped tail in flight; steady flapping.", "Vultures soar with few flaps and have bare heads."] },
+    { id: "wood-duck", name: "Wood duck", photo: "Woodduck95.jpg",
+      credit: "U.S. Fish and Wildlife Service", license: "Public domain",
+      look: ["Drake: green crest, red eye, bold white lines.", "Hen: gray-brown with a white teardrop around the eye.", "Squealing 'oo-eek' call; likes swamps with standing timber."] },
+    { id: "turkey", name: "Wild turkey", photo: "Wild_turkey_eastern_us.jpg",
+      credit: "Dimus (English Wikipedia)", license: "Public domain",
+      look: ["Large, dark bronze body.", "Gobbler: bare red-and-blue head, beard on the chest.", "Hens are browner and smaller."] }
+  ]},
+  { group: "Deer, bear and predators", animals: [
+    { id: "deer", name: "White-tailed deer", photo: "White-tailed_deer.jpg",
+      credit: "Scott Bauer, U.S. Department of Agriculture", license: "Public domain",
+      look: ["Brown-gray in winter.", "White underside of the tail flags when alarmed.", "Bucks: antlers with points off one main beam."] },
+    { id: "bear", name: "Black bear", photo: "Ursus_americanus_black_bear_animal.jpg",
+      credit: "Steve Maslowski, U.S. Fish and Wildlife Service", license: "Public domain",
+      look: ["All black with a brown muzzle.", "Straight face profile, no shoulder hump.", "Back away slowly; never run."] },
+    { id: "coyote", name: "Coyote", photo: "Canis_latrans_standing.jpg",
+      credit: "R. H. Barrett, U.S. Fish and Wildlife Service", license: "Public domain",
+      look: ["Medium dog size, grizzled gray-tan.", "Pointed ears; bushy tail carried low.", "Larger and longer-legged than either fox."] },
+    { id: "gray-fox", name: "Gray fox", photo: "Urocyon_cinereoargenteus.jpg",
+      credit: "Gary M. Stolz, U.S. Fish and Wildlife Service", license: "Public domain",
+      look: ["Grizzled gray back, rusty sides and neck.", "Black stripe down the tail to a black tip.", "Climbs trees; the common fox of thick woods."] },
+    { id: "red-fox", name: "Red fox", photo: "Red_Fox_(14539515839).jpg",
+      credit: "Gary Eslinger, U.S. Fish and Wildlife Service", license: "Public domain",
+      look: ["Orange-red coat, black legs.", "White tip on the tail.", "Prefers open fields and edges."] },
+    { id: "bobcat", name: "Bobcat", photo: "Bobcat.jpg",
+      credit: "U.S. Fish and Wildlife Service", license: "Public domain",
+      look: ["About twice a house cat's size, spotted.", "Short bobbed tail: black on top of the tip, white below.", "Ear tufts; tracks show no claw marks."] }
+  ]}
+];
+/* Look-alike pairs shown side by side. Use the ids above. */
+var ID_COMPARE = [
+  { title: "Gray squirrel or fox squirrel?", ids: ["gray-squirrel", "fox-squirrel"] },
+  { title: "Cottontail or marsh rabbit?", ids: ["cottontail", "marsh-rabbit"] },
+  { title: "Woodcock or snipe?", ids: ["woodcock", "snipe"] },
+  { title: "Coyote, gray fox or red fox?", ids: ["coyote", "gray-fox", "red-fox"] }
+];
 /* ===================== END OF EDITABLE LISTS ========================= */
 </script>
 
@@ -201,6 +277,25 @@ label.check.done span { text-decoration: line-through; color: var(--muted-color)
 #panel-dressing svg text { fill: var(--text-color); font-size: 15px; }
 #panel-dressing svg .num { fill: var(--page-bg); font-weight: bold; font-size: 14px; text-anchor: middle; }
 
+/* ---------- Field ID guide ---------- */
+.idcard { display: flex; gap: 10px; align-items: flex-start; }
+.idcard img, .cmp img, .cardphoto { display: block; width: 120px; height: 90px; object-fit: cover; border-radius: 8px; background: var(--page-bg); flex: 0 0 auto; }
+.idcard ul { margin: 2px 0 4px; padding-left: 18px; font-size: 0.9em; }
+.idcard h3 { margin: 0 0 2px; }
+.credit { font-size: 0.7em; color: var(--muted-color); }
+.cmpRow { display: flex; gap: 8px; overflow-x: auto; }
+.cmp { flex: 1 0 140px; }
+.cmp img { width: 100%; height: 110px; }
+.cmp ul { padding-left: 16px; font-size: 0.85em; margin: 4px 0; }
+.cardphoto { width: 100%; height: 170px; margin: 0 0 8px; }
+img.zoomable { cursor: zoom-in; }
+#photoBig { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 50; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 12px; }
+#photoBig img { max-width: 100%; max-height: 80vh; border-radius: 8px; }
+#photoBig[hidden] { display: none; }
+#photoBig p { color: #fff; font-size: 0.8em; text-align: center; }
+body.night .idcard img, body.night .cmp img, body.night .cardphoto, body.night #photoBig img { filter: grayscale(1) brightness(0.5) sepia(1) hue-rotate(-50deg) saturate(5); }
+
 /* ---------- Map ---------- */
 #map { position: relative; height: 380px; overflow: hidden; border-radius: 10px; background: #111;
   touch-action: none; user-select: none; -webkit-user-select: none; margin: 8px 0; }
@@ -300,7 +395,13 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 
   <!-- 3-6: drawn from plan.json -->
   <section class="panel" id="panel-plan" role="tabpanel"></section>
-  <section class="panel" id="panel-animals" role="tabpanel"></section>
+  <section class="panel" id="panel-animals" role="tabpanel">
+    <div id="animals-plan"></div>
+    <h2>Field ID guide</h2>
+    <p class="small">Tap a group to open it. Tap any photo to see it large.</p>
+    <div id="idGuide"></div>
+    <div id="photoBig" hidden></div>
+  </section>
   <section class="panel" id="panel-skill" role="tabpanel"></section>
   <section class="panel" id="panel-land" role="tabpanel">
     <h2>Map</h2>
@@ -671,7 +772,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 </main>
 
 <footer id="footer"></footer>
-<p class="small" style="max-width:760px;margin:6px auto 0;padding:0 16px">Page version: 8 tabs, Dec 9, 2026 (solunar, pressure, map)</p>
+<p class="small" style="max-width:760px;margin:6px auto 0;padding:0 16px">Page version: 8 tabs, Dec 17, 2026 (field ID photos)</p>
 <noscript><p style="padding:16px">This page needs JavaScript to show the plan.</p></noscript>
 
 <script>
@@ -889,6 +990,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
     var a = isArr(h.animals) ? h.animals : [];
     for (var i = 0; i < a.length; i++) {
       var c = el('div', 'card');
+      var match = idFor(a[i].name);
+      if (match) c.appendChild(idPhoto(match, 'cardphoto', 640));
       c.appendChild(el('h3', null, a[i].name));
       paras(c, a[i].paragraphs);
       if (isArr(a[i].details)) for (var j = 0; j < a[i].details.length; j++) details(c, a[i].details[j]);
@@ -990,7 +1093,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
     renderToday(h);
     renderLoad(h);
     var map = { plan: renderPlan, animals: renderAnimals, skill: renderSkill, land: renderLand };
-    var targets = { land: 'land-plan' };
+    var targets = { land: 'land-plan', animals: 'animals-plan' };
     for (var name in map) if (Object.prototype.hasOwnProperty.call(map, name)) {
       var box = document.getElementById(targets[name] || ('panel-' + name)); clear(box);
       map[name](h, box);
@@ -1214,6 +1317,72 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
     for (var k = 0; k < all.length; k++) all[k].volume = volNow();
   });
   volLabel(); soundsDraw();
+
+
+  /* ---------- field ID guide (photos from Wikimedia Commons) ---------- */
+  var ID_BY = {};
+  (function () { for (var g = 0; g < ID_GROUPS.length; g++) for (var i = 0; i < ID_GROUPS[g].animals.length; i++) { var a = ID_GROUPS[g].animals[i]; ID_BY[a.id] = a; } })();
+  function photoURL(file, width) {
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + width;
+  }
+  function idPhoto(a, cls, width) {
+    var img = el('img', cls + ' zoomable');
+    img.loading = 'lazy'; img.alt = a.name + ' (photo: ' + a.credit + ')'; img.src = photoURL(a.photo, width);
+    img.addEventListener('click', function () { showBig(a); });
+    return img;
+  }
+  // Match a plan's animal card title to a guide entry (most specific first).
+  var ID_MATCH = [[/gr[ae]y squirrel/i, 'gray-squirrel'], [/fox squirrel/i, 'fox-squirrel'], [/squirrel/i, 'gray-squirrel'], [/marsh rabbit/i, 'marsh-rabbit'], [/rabbit|cottontail/i, 'cottontail'],
+    [/raccoon|coon/i, 'raccoon'], [/opossum|possum/i, 'opossum'], [/quail|bobwhite/i, 'bobwhite'], [/woodcock/i, 'woodcock'], [/snipe/i, 'snipe'],
+    [/dove/i, 'dove'], [/crow/i, 'crow'], [/wood duck|duck/i, 'wood-duck'], [/turkey/i, 'turkey'], [/deer/i, 'deer'], [/bear/i, 'bear'],
+    [/coyote/i, 'coyote'], [/gray fox|grey fox/i, 'gray-fox'], [/red fox|fox/i, 'red-fox'], [/bobcat/i, 'bobcat']];
+  function idFor(name) {
+    for (var i = 0; i < ID_MATCH.length; i++) if (ID_MATCH[i][0].test(String(name))) return ID_BY[ID_MATCH[i][1]] || null;
+    return null;
+  }
+  var big = document.getElementById('photoBig');
+  function showBig(a) {
+    clear(big);
+    var img = el('img'); img.alt = a.name; img.src = photoURL(a.photo, 1280);
+    big.appendChild(img);
+    big.appendChild(el('p', null, a.name + '. Photo: ' + a.credit + ' (' + a.license + '). Tap to close.'));
+    big.hidden = false;
+  }
+  big.addEventListener('click', function () { big.hidden = true; clear(big); });
+  function credit(a) {
+    var p = el('p', 'credit');
+    p.appendChild(document.createTextNode('Photo: ' + a.credit + ', ' + a.license + '. '));
+    var link = el('a', null, 'Source'); link.href = 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(a.photo);
+    link.target = '_blank'; link.rel = 'noopener'; link.style.color = 'inherit';
+    p.appendChild(link);
+    return p;
+  }
+  (function drawGuide() {
+    var host = document.getElementById('idGuide');
+    for (var g = 0; g < ID_GROUPS.length; g++) {
+      var d = el('details'); if (g === 0) d.open = true;
+      d.appendChild(el('summary', null, ID_GROUPS[g].group + ' (' + ID_GROUPS[g].animals.length + ')'));
+      for (var i = 0; i < ID_GROUPS[g].animals.length; i++) {
+        var a = ID_GROUPS[g].animals[i], card = el('div', 'card idcard'); card.id = 'id-' + a.id;
+        card.appendChild(idPhoto(a, '', 320));
+        var txt = el('div'); txt.appendChild(el('h3', null, a.name)); list(txt, 'ul', a.look); txt.appendChild(credit(a));
+        card.appendChild(txt); d.appendChild(card);
+      }
+      host.appendChild(d);
+    }
+    var cd = el('details'); cd.appendChild(el('summary', null, 'Look-alikes side by side (' + ID_COMPARE.length + ')'));
+    for (var c = 0; c < ID_COMPARE.length; c++) {
+      var box = el('div', 'card'); box.appendChild(el('h3', null, ID_COMPARE[c].title));
+      var row = el('div', 'cmpRow');
+      for (var k = 0; k < ID_COMPARE[c].ids.length; k++) {
+        var an = ID_BY[ID_COMPARE[c].ids[k]]; if (!an) continue;
+        var col = el('div', 'cmp'); col.appendChild(idPhoto(an, '', 320)); col.appendChild(el('b', null, an.name));
+        list(col, 'ul', an.look); row.appendChild(col);
+      }
+      box.appendChild(row); cd.appendChild(box);
+    }
+    host.appendChild(cd);
+  })();
 
   /* ---------- sun and moon math (runs on the phone, no outside service) ----------
      Based on the published SunCalc formulas (V. Agafonkin, BSD license), which use
